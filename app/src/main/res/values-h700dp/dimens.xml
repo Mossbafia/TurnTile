@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Responsive Home Screen Dimensions for tall displays (height >= 700dp) -->
+<resources>
+    <dimen name="menu_title_size">56sp</dimen>
+    <dimen name="menu_tagline_size">20sp</dimen>
+    <dimen name="menu_tile_size">72dp</dimen>
+    <dimen name="menu_tile_margin">3dp</dimen>
+    <dimen name="menu_subphrase_size">14sp</dimen>
+    <dimen name="menu_board_margin_top">18dp</dimen>
+    <dimen name="menu_play_height">68dp</dimen>
+    <dimen name="menu_action_height">54dp</dimen>
+    <dimen name="menu_padding_vertical">16dp</dimen>
+</resources>

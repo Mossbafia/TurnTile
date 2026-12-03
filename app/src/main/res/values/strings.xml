@@ -1,3 +1,44 @@
 <resources>
     <string name="app_name">TurnTile</string>
+
+    <!-- Main menu -->
+    <string name="home_tagline">Turn. Connect. Combine.</string>
+    <string name="home_play">Play →</string>
+    <string name="home_play_subtitle">Level %1$d • %2$s</string>
+    <string name="home_levels_stat">%1$d / %2$d levels</string>
+    <string name="home_stars_stat">%1$d / %2$d</string>
+    <string name="levels">Levels</string>
+    <string name="profile">Profile</string>
+    <string name="settings">Settings</string>
+    <string name="back">Back</string>
+
+    <!-- Settings -->
+    <string name="sound_effects">Sound effects</string>
+    <string name="show_hints">Show level tips</string>
+    <string name="reset_progress">Reset level progress</string>
+    <string name="reset_progress_title">Reset progress?</string>
+    <string name="reset_progress_message">This deletes your stars, best scores and unlocked levels. Your name stays.</string>
+    <string name="reset">Reset</string>
+    <string name="cancel">Cancel</string>
+    <string name="progress_reset">Progress reset.</string>
+    <string name="close">Close</string>
+
+    <!-- Profile -->
+    <string name="top_best_levels">Top 3 best levels</string>
+    <string name="no_levels_played">No levels played yet.</string>
+    <string name="change_name">Change name</string>
+    <string name="change_name_title">Change your name</string>
+    <string name="name_hint">Display name</string>
+    <string name="name_message">2 to 16 characters. This is only saved on this device.</string>
+    <string name="save">Save</string>
+    <string name="name_saved">Name saved.</string>
+    <string name="clear_profile">Clear profile</string>
+    <string name="clear_profile_title">Clear profile?</string>
+    <string name="clear_profile_message">This removes your name, settings and all progress from this device.</string>
+    <string name="clear">Clear</string>
+    <string name="stat_levels">Levels completed: %1$d / %2$d</string>
+    <string name="stat_stars">Stars: %1$d / %2$d</string>
+    <string name="stat_time">Total play time: %1$s</string>
+    <string name="stat_rotations">Total tile turns: %1$d</string>
+    <string name="stat_total_score">Total best score: %1$d</string>
 </resources>

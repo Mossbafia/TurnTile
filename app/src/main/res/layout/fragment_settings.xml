@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings card, added on top of the main menu as a dynamic fragment -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="300dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:background="@drawable/bg_settings_card"
+        android:clickable="true"
+        android:focusable="true"
+        android:orientation="vertical"
+        android:padding="22dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="14dp"
+            android:text="@string/settings"
+            android:textColor="@color/text_cream"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/switchSound"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:showText="false"
+            android:text="@string/sound_effects"
+            android:textColor="@color/text_cream"
+            android:textSize="16sp"
+            android:thumb="@drawable/switch_thumb_turntile"
+            app:switchMinWidth="54dp"
+            app:thumbTint="@null"
+            app:track="@drawable/switch_track_turntile"
+            app:trackTint="@null"
+            app:useMaterialThemeColors="false" />
+
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/switchHints"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:showText="false"
+            android:text="@string/show_hints"
+            android:textColor="@color/text_cream"
+            android:textSize="16sp"
+            android:thumb="@drawable/switch_thumb_turntile"
+            app:switchMinWidth="54dp"
+            app:thumbTint="@null"
+            app:track="@drawable/switch_track_turntile"
+            app:trackTint="@null"
+            app:useMaterialThemeColors="false" />
+
+        <Button
+            android:id="@+id/btnResetProgress"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/btn_settings_reset"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:text="@string/reset_progress"
+            android:textColor="@color/danger"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            app:backgroundTint="@null" />
+
+        <Button
+            android:id="@+id/btnCloseSettings"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/btn_play_gold"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:text="@string/close"
+            android:textColor="@color/play_text"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:backgroundTint="@null" />
+
+    </LinearLayout>
+</FrameLayout>

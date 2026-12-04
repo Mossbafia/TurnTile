@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/testwall"
+    android:layout_width="60dp"
+    android:layout_height="60dp"
+    android:maxWidth="60dp"
+    android:maxHeight="60dp"
+    android:minWidth="60dp"
+    android:minHeight="60dp">
+
+    <LinearLayout
+        android:id="@+id/background"
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        android:background="#B6B6B6"
+        android:gravity="center"
+        android:orientation="vertical"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TextView
+            android:id="@+id/textView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="wall"
+            android:textAlignment="center" />
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

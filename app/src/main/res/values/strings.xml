@@ -1,3 +1,78 @@
 <resources>
     <string name="app_name">TurnTile</string>
+    <!--  Login / name dialog  -->
+    <string name="login_tagline">Turn the tiles. Connect the power.</string>
+    <string name="create_profile">Create profile</string>
+    <string name="enter_name_title">Welcome! What\'s your name?</string>
+    <string name="change_name_title">Change your name</string>
+    <string name="name_hint">Display name</string>
+    <string name="name_message">2 to 16 characters. This is only saved on this device.</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <!--  Main menu  -->
+    <string name="levels">Levels</string>
+    <string name="profile">Profile</string>
+    <string name="settings">Settings</string>
+    <string name="welcome_new">Welcome, %1$s!</string>
+    <string name="welcome_back">Welcome back, %1$s!</string>
+    <string name="menu_progress">%1$d of %2$d levels complete • %3$d ★</string>
+    <!--  Settings  -->
+    <string name="sound_effects">Sound effects</string>
+    <string name="show_hints">Show level tips</string>
+    <string name="reset_progress">Reset level progress</string>
+    <string name="reset_progress_title">Reset progress?</string>
+    <string name="reset_progress_message">This deletes your stars, best scores and unlocked levels. Your name stays.</string>
+    <string name="reset">Reset</string>
+    <string name="progress_reset">Progress reset.</string>
+    <string name="close">Close</string>
+    <!--  Level select  -->
+    <string name="back">Back</string>
+    <string name="locked">Locked</string>
+    <string name="in_progress">In progress</string>
+    <string name="star_total">%1$d / %2$d ★</string>
+    <string name="level_locked_toast">Finish level %1$d to unlock this one.</string>
+    <!--  Game  -->
+    <string name="level_title">Level %1$d: %2$s</string>
+    <string name="receivers_powered">Receivers powered: %1$d / %2$d</string>
+    <string name="time_and_turns">%1$s • %2$d turns</string>
+    <string name="tray_label">Pieces: tap one, then tap an empty slot</string>
+    <string name="tray_empty">All pieces placed. Long-press a placed piece to take it back.</string>
+    <string name="undo">Undo</string>
+    <string name="restart">Restart</string>
+    <string name="restart_title">Restart level?</string>
+    <string name="restart_message">Your score and timer go back to the start.</string>
+    <string name="nothing_to_undo">Nothing to undo.</string>
+    <string name="pick_piece_first">Pick a piece from the tray first.</string>
+    <string name="tile_locked">That tile is locked.</string>
+    <string name="resumed">Picked up where you left off.</string>
+    <string name="level_load_error_title">Level not found</string>
+    <string name="level_load_error_message">This level couldn\'t be loaded. Returning to the level list.</string>
+    <string name="ok">OK</string>
+    <!--  Results  -->
+    <string name="level_complete">Level complete!</string>
+    <string name="new_best">New best score!</string>
+    <string name="result_details">Time %1$s • %2$d turns\nBest score: %3$d</string>
+    <string name="next_level">Next level</string>
+    <string name="all_levels_done">All levels done!</string>
+    <string name="replay">Replay</string>
+    <string name="share_score">Share score</string>
+    <string name="back_to_levels">Back to levels</string>
+    <string name="share_message">I solved TurnTile level %1$d (%2$s) with %3$d points and %4$d of 3 stars in %5$s!</string>
+    <string name="share_chooser">Share your score</string>
+    <!--  Profile  -->
+    <string name="best_per_level">Best per level</string>
+    <string name="change_name">Change name</string>
+    <string name="clear_profile">Clear profile</string>
+    <string name="clear_profile_title">Clear profile?</string>
+    <string name="clear_profile_message">This removes your name, settings and all progress from this device.</string>
+    <string name="clear">Clear</string>
+    <string name="name_saved">Name saved.</string>
+    <string name="stat_levels">Levels completed: %1$d / %2$d</string>
+    <string name="stat_stars">Stars: %1$d / %2$d</string>
+    <string name="stat_time">Total play time: %1$s</string>
+    <string name="stat_rotations">Total tile turns: %1$d</string>
+    <string name="stat_total_score">Total best score: %1$d</string>
+    <string name="level_best_row">%1$d. %2$s</string>
+    <string name="level_best_score">%1$d pts %2$s</string>
+    <string name="not_played">Not played yet</string>
 </resources>

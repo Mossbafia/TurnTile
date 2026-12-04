@@ -1,0 +1,4 @@
+<resources>
+    <dimen name="screen_padding">24dp</dimen>
+    <dimen name="tray_tile_size">56dp</dimen>
+</resources>

@@ -1,0 +1,430 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Screen 2: Modern TurnTile Main Menu.
+     Pure LinearLayout hierarchy wrapped in a ScrollView(fillViewport=true) failsafe,
+     with responsive dimensions loaded from dimens.xml & values-h700dp/dimens.xml -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/menu_bg"
+    tools:context=".MainMenuActivity">
+
+    <ScrollView
+        android:id="@+id/svMainContent"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingStart="24dp"
+            android:paddingTop="@dimen/menu_padding_vertical"
+            android:paddingEnd="24dp"
+            android:paddingBottom="@dimen/menu_padding_vertical">
+
+            <!-- Settings Gear Button (docked to top-right via layout_gravity="end") -->
+            <ImageButton
+                android:id="@+id/btnSettings"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_gravity="end"
+                android:background="@drawable/btn_settings_top"
+                android:contentDescription="@string/settings"
+                android:padding="12dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/baseline_settings_24"
+                app:tint="@color/text_cream" />
+
+            <!-- App Title (Dunkin Regular font matching concept art) -->
+            <TextView
+                android:id="@+id/tvTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:fontFamily="@font/dunkin"
+                android:gravity="center"
+                android:text="@string/app_name"
+                android:textColor="@color/text_cream"
+                android:textSize="@dimen/menu_title_size" />
+
+            <!-- Tagline beneath title -->
+            <TextView
+                android:id="@+id/tvTagline"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:gravity="center"
+                android:letterSpacing="0.03"
+                android:text="@string/home_tagline"
+                android:textColor="@color/text_cream"
+                android:textSize="@dimen/menu_tagline_size" />
+
+            <!-- 3x3 Preview Board Graphic (Exact layout of the sample combiner) -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/menu_board_margin_top"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <!-- Row 0: Red Source | Red Corner | Grey Inactive Corner -->
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <FrameLayout
+                        android:layout_width="@dimen/menu_tile_size"
+                        android:layout_height="@dimen/menu_tile_size"
+                        android:layout_margin="@dimen/menu_tile_margin"
+                        android:background="@drawable/board_preview_tile">
+
+                        <ImageView
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:src="@drawable/tile_source"
+                            app:tint="@color/pipe_red" />
+                    </FrameLayout>
+
+                    <FrameLayout
+                        android:layout_width="@dimen/menu_tile_size"
+                        android:layout_height="@dimen/menu_tile_size"
+                        android:layout_margin="@dimen/menu_tile_margin"
+                        android:background="@drawable/board_preview_tile">
+
+                        <ImageView
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:src="@drawable/tile_corner"
+                            app:tint="@color/pipe_red" />
+                    </FrameLayout>
+
+                    <FrameLayout
+                        android:layout_width="@dimen/menu_tile_size"
+                        android:layout_height="@dimen/menu_tile_size"
+                        android:layout_margin="@dimen/menu_tile_margin"
+                        android:background="@drawable/board_preview_tile">
+
+                        <ImageView
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:rotation="270"
+                            android:src="@drawable/tile_corner"
+                            app:tint="@color/pipe_inactive" />
+                    </FrameLayout>
+                </LinearLayout>
+
+                <!-- Row 1: Yellow Source | Combiner Mixer | Orange Corner -->
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <FrameLayout
+                        android:layout_width="@dimen/menu_tile_size"
+                        android:layout_height="@dimen/menu_tile_size"
+                        android:layout_margin="@dimen/menu_tile_margin"
+                        android:background="@drawable/board_preview_tile">
+
+                        <ImageView
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:src="@drawable/tile_source"
+                            app:tint="@color/pipe_yellow" />
+                    </FrameLayout>
+
+                    <!-- Combiner Mixer Tile (3 tinted arms + center disc + merge icon) -->
+                    <FrameLayout
+                        android:layout_width="@dimen/menu_tile_size"
+                        android:layout_height="@dimen/menu_tile_size"
+                        android:layout_margin="@dimen/menu_tile_margin"
+                        android:background="@drawable/board_preview_tile">
+
+                        <ImageView
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:src="@drawable/tile_arm"
+                            app:tint="@color/pipe_red" />
+
+                        <ImageView
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:rotation="270"
+                            android:src="@drawable/tile_arm"
+                            app:tint="@color/pipe_yellow" />
+
+                        <ImageView
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:rotation="90"
+                            android:src="@drawable/tile_arm"
+                            app:tint="@color/pipe_orange" />
+
+                        <ImageView
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:src="@drawable/tile_combiner_disc" />
+
+                        <!-- 2-into-1 Combiner Merge Arrow -->
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/ic_combiner_merge" />
+                    </FrameLayout>
+
+                    <FrameLayout
+                        android:layout_width="@dimen/menu_tile_size"
+                        android:layout_height="@dimen/menu_tile_size"
+                        android:layout_margin="@dimen/menu_tile_margin"
+                        android:background="@drawable/board_preview_tile">
+
+                        <ImageView
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:src="@drawable/tile_corner"
+                            app:tint="@color/pipe_orange" />
+                    </FrameLayout>
+                </LinearLayout>
+
+                <!-- Row 2: Grey Corner | Grey Straight | Orange Receiver -->
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <FrameLayout
+                        android:layout_width="@dimen/menu_tile_size"
+                        android:layout_height="@dimen/menu_tile_size"
+                        android:layout_margin="@dimen/menu_tile_margin"
+                        android:background="@drawable/board_preview_tile">
+
+                        <ImageView
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:rotation="180"
+                            android:src="@drawable/tile_corner"
+                            app:tint="@color/pipe_inactive" />
+                    </FrameLayout>
+
+                    <FrameLayout
+                        android:layout_width="@dimen/menu_tile_size"
+                        android:layout_height="@dimen/menu_tile_size"
+                        android:layout_margin="@dimen/menu_tile_margin"
+                        android:background="@drawable/board_preview_tile">
+
+                        <ImageView
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:src="@drawable/tile_straight"
+                            app:tint="@color/pipe_inactive" />
+                    </FrameLayout>
+
+                    <FrameLayout
+                        android:layout_width="@dimen/menu_tile_size"
+                        android:layout_height="@dimen/menu_tile_size"
+                        android:layout_margin="@dimen/menu_tile_margin"
+                        android:background="@drawable/board_preview_tile">
+
+                        <ImageView
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:src="@drawable/tile_receiver_stem"
+                            app:tint="@color/pipe_orange" />
+
+                        <ImageView
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:src="@drawable/tile_receiver_ring"
+                            app:tint="@color/pipe_orange" />
+                    </FrameLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+
+            <!-- Flexible Spacer: expands on taller displays to anchor all elements below to the bottom -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:minHeight="12dp" />
+
+            <!-- Bottom Anchored Group: Stats Bar, Progress Bar, Play Button, Dual Action Buttons -->
+            <!-- Stats Bar: [Icon] 0 / 12 levels  |  ★ 0 / 36 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <!-- Levels Stack Icon -->
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:layout_marginEnd="6dp"
+                    android:src="@drawable/outline_layers_24"
+                    android:tint="@color/text_cream" />
+
+                <TextView
+                    android:id="@+id/tvLevelsStat"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/text_cream"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    tools:text="0 / 12 levels" />
+
+                <View
+                    android:layout_width="1dp"
+                    android:layout_height="14dp"
+                    android:layout_marginStart="14dp"
+                    android:layout_marginEnd="14dp"
+                    android:background="#2E3C4E" />
+
+                <!-- Existing Star Icon -->
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:layout_marginEnd="6dp"
+                    android:src="@drawable/ic_star_filled" />
+
+                <TextView
+                    android:id="@+id/tvStarsStat"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/text_cream"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    tools:text="0 / 36" />
+            </LinearLayout>
+
+            <!-- Progress bar line -->
+            <ProgressBar
+                android:id="@+id/pbLevels"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="6dp"
+                android:layout_marginTop="8dp"
+                android:max="12"
+                android:progress="0"
+                android:progressDrawable="@drawable/progress_custom_horizontal" />
+
+            <!-- Big Gold Hero Play Button -->
+            <LinearLayout
+                android:id="@+id/btnPlay"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/menu_play_height"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/btn_play_gold"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/fredoka"
+                    android:text="@string/home_play"
+                    android:textColor="@color/play_text"
+                    android:textSize="24sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvPlaySubtitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:textColor="@color/play_subtext"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    tools:text="Level 1 • First Spark" />
+            </LinearLayout>
+
+            <!-- Bottom Action Buttons: Levels | Profile -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/menu_action_height"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal">
+
+                <!-- Levels Button -->
+                <LinearLayout
+                    android:id="@+id/btnLevels"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/btn_secondary_card"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:orientation="horizontal">
+
+                    <!-- Levels Icon -->
+                    <ImageView
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:layout_marginEnd="8dp"
+                        android:src="@drawable/outline_layers_24"
+                        android:tint="@color/text_cream" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/levels"
+                        android:textColor="@color/text_cream"
+                        android:textSize="17sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <!-- Profile Button -->
+                <LinearLayout
+                    android:id="@+id/btnProfile"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/btn_secondary_card"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:orientation="horizontal">
+
+                    <!-- Profile Icon -->
+                    <ImageView
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:layout_marginEnd="8dp"
+                        android:src="@drawable/outline_person_24"
+                        android:tint="@color/text_cream" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/profile"
+                        android:textColor="@color/text_cream"
+                        android:textSize="17sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Settings pop-up container (kept intact so settings overlay continues to work) -->
+    <FrameLayout
+        android:id="@+id/flSettingsContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/scrim"
+        android:clickable="true"
+        android:focusable="true"
+        android:visibility="gone" />
+
+</FrameLayout>

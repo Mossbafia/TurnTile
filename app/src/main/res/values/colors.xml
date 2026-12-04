@@ -1,24 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
-    <!--  App colours, based on the Figma block designs  -->
+
+    <!-- Modern Home Screen & Settings Palette -->
+    <color name="menu_bg">#101721</color>
+    <color name="menu_card">#1E2530</color>
+    <color name="menu_card_stroke">#2B3545</color>
+    <color name="settings_well">#141A24</color>
+    <color name="settings_reset_stroke">#384558</color>
+    <color name="tile_surface_dark">#1F2833</color>
+    <color name="play_gold">#FEC031</color>
+    <color name="play_gold_stroke">#D99C15</color>
+    <color name="play_gold_pressed">#E5A820</color>
+    <color name="play_text">#181A1F</color>
+    <color name="play_subtext">#5C4714</color>
+    <color name="text_cream">#FBF2E9</color>
+    <color name="text_slate">#8C9BAE</color>
+    <color name="pipe_red">#FC4849</color>
+    <color name="pipe_yellow">#FFC32F</color>
+    <color name="pipe_orange">#FF8C1A</color>
+    <color name="pipe_inactive">#5D6778</color>
+    <color name="progress_track">#1A222D</color>
+    <color name="progress_fill">#2E3C4E</color>
+
+    <!-- Base theme & feedback colours -->
     <color name="background">#FF1F1F1F</color>
     <color name="surface">#FF2C2C2C</color>
     <color name="surface_light">#FF3A3A3A</color>
-    <color name="tile">#FFD9D9D9</color>
-    <color name="tile_locked">#FFB8B8B8</color>
-    <color name="pipe_off">#FF7A7A7A</color>
     <color name="text_primary">#FFF5F5F5</color>
     <color name="text_secondary">#FFB0B0B0</color>
     <color name="accent">#FFFFC107</color>
-    <color name="accent_dark">#FF8A6D00</color>
     <color name="danger">#FFE57373</color>
     <color name="scrim">#B3000000</color>
-    <!--  Power colours (the same values are in PowerColor.java)  -->
-    <color name="power_red">#FFE53935</color>
-    <color name="power_blue">#FF1E88E5</color>
-    <color name="power_yellow">#FFFDD835</color>
-    <color name="power_purple">#FF8E24AA</color>
-    <color name="power_orange">#FFFB8C00</color>
-    <color name="power_green">#FF43A047</color>
 </resources>

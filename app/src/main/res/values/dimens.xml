@@ -1,4 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <dimen name="screen_padding">24dp</dimen>
     <dimen name="tray_tile_size">56dp</dimen>
+
+    <!-- Responsive Home Screen Dimensions (Default / Standard height screens < 700dp) -->
+    <dimen name="menu_title_size">48sp</dimen>
+    <dimen name="menu_tagline_size">18sp</dimen>
+    <dimen name="menu_tile_size">64dp</dimen>
+    <dimen name="menu_tile_margin">2.5dp</dimen>
+    <dimen name="menu_subphrase_size">13sp</dimen>
+    <dimen name="menu_board_margin_top">12dp</dimen>
+    <dimen name="menu_play_height">62dp</dimen>
+    <dimen name="menu_action_height">50dp</dimen>
+    <dimen name="menu_padding_vertical">12dp</dimen>
 </resources>

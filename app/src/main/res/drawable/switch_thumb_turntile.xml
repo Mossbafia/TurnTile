@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_checked="true">
+        <layer-list>
+            <item android:bottom="3dp" android:left="3dp" android:right="3dp" android:top="3dp">
+                <shape android:shape="oval">
+                    <size android:width="24dp" android:height="24dp" />
+                    <solid android:color="@color/play_gold" />
+                </shape>
+            </item>
+            <item
+                android:width="14dp"
+                android:height="14dp"
+                android:drawable="@drawable/ic_switch_check"
+                android:gravity="center" />
+        </layer-list>
+    </item>
+    <item>
+        <layer-list>
+            <item android:bottom="3dp" android:left="3dp" android:right="3dp" android:top="3dp">
+                <shape android:shape="oval">
+                    <size android:width="24dp" android:height="24dp" />
+                    <solid android:color="@color/pipe_inactive" />
+                </shape>
+            </item>
+            <item
+                android:width="14dp"
+                android:height="14dp"
+                android:drawable="@drawable/ic_switch_minus"
+                android:gravity="center" />
+        </layer-list>
+    </item>
+</selector>

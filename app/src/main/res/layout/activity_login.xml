@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Screen 1: Modern TurnTile Login Screen with interactive 3-tile circuit animation -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/menu_bg"
+    android:fillViewport="true"
+    tools:context=".LoginActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingStart="24dp"
+        android:paddingTop="68dp"
+        android:paddingEnd="24dp"
+        android:paddingBottom="28dp">
+
+        <!-- Header -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="Welcome to"
+            android:textColor="@color/text_cream"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:fontFamily="@font/dunkin"
+            android:gravity="center"
+            android:text="@string/app_name"
+            android:textColor="@color/text_cream"
+            android:textSize="@dimen/menu_title_size" />
+
+        <!-- 1x3 Interactive Circuit Graphic: Yellow Source | Rotatable Straight | Yellow Receiver -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="84dp"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <FrameLayout
+                android:layout_width="@dimen/menu_tile_size"
+                android:layout_height="@dimen/menu_tile_size"
+                android:layout_margin="@dimen/menu_tile_margin"
+                android:background="@drawable/board_preview_tile">
+
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/tile_source"
+                    app:tint="@color/pipe_yellow" />
+            </FrameLayout>
+
+            <FrameLayout
+                android:layout_width="@dimen/menu_tile_size"
+                android:layout_height="@dimen/menu_tile_size"
+                android:layout_margin="@dimen/menu_tile_margin"
+                android:background="@drawable/board_preview_tile">
+
+                <ImageView
+                    android:id="@+id/ivLoginCenterTile"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:importantForAccessibility="no"
+                    android:rotation="90"
+                    android:src="@drawable/tile_straight"
+                    app:tint="@color/pipe_inactive" />
+            </FrameLayout>
+
+            <FrameLayout
+                android:layout_width="@dimen/menu_tile_size"
+                android:layout_height="@dimen/menu_tile_size"
+                android:layout_margin="@dimen/menu_tile_margin"
+                android:background="@drawable/board_preview_tile">
+
+                <ImageView
+                    android:id="@+id/ivLoginReceiverStem"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:importantForAccessibility="no"
+                    android:rotation="270"
+                    android:src="@drawable/tile_receiver_stem"
+                    app:tint="@color/pipe_inactive" />
+
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:importantForAccessibility="no"
+                    android:rotation="270"
+                    android:src="@drawable/tile_receiver_ring"
+                    app:tint="@color/pipe_yellow" />
+            </FrameLayout>
+        </LinearLayout>
+
+        <!-- Flexible Spacer -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:minHeight="24dp" />
+
+        <!-- Username Input Box with Profile Icon (no extra label above) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:background="@drawable/bg_login_input"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp">
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/outline_person_24"
+                app:tint="@color/text_slate" />
+
+            <View
+                android:layout_width="1dp"
+                android:layout_height="20dp"
+                android:layout_marginStart="12dp"
+                android:layout_marginEnd="12dp"
+                android:background="@color/menu_card_stroke" />
+
+            <EditText
+                android:id="@+id/usernameInput"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@null"
+                android:hint="Enter your username"
+                android:imeOptions="actionDone"
+                android:inputType="textCapWords"
+                android:maxLength="16"
+                android:singleLine="true"
+                android:textColor="@color/text_cream"
+                android:textColorHint="@color/text_slate"
+                android:textSize="16sp" />
+        </LinearLayout>
+
+        <!-- Gold Save Button -->
+        <Button
+            android:id="@+id/createProfileButton"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/btn_play_gold"
+            android:fontFamily="@font/fredoka"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:text="@string/save"
+            android:textColor="@color/play_text"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            app:backgroundTint="@null" />
+
+    </LinearLayout>
+</ScrollView>

@@ -12,7 +12,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.TurnTile">
         <activity
-            android:name=".MainActivity"
+            android:name=".LoginActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
@@ -22,13 +22,11 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".gameplayscreen5x5"
-            android:exported="true"
-            android:windowSoftInputMode="adjustResize" />
+            android:name=".MainMenuActivity"
+            android:exported="false" />
         <activity
-            android:name=".GameBoard"
-            android:exported="true"
-            android:windowSoftInputMode="adjustResize" />
+            android:name=".ProfileActivity"
+            android:exported="false" />
     </application>
 
 </manifest>

@@ -25,8 +25,11 @@ public class MainMenuActivity extends AppCompatActivity implements SettingsFragm
     private View btnPlay;
     private View flSettingsContainer;
 
+    GameData data;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        data = new GameData(this);
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main_menu);
@@ -45,13 +48,15 @@ public class MainMenuActivity extends AppCompatActivity implements SettingsFragm
 
         btnSettings.setOnClickListener(v -> openSettings());
 
+        Level l = data.getLastUnplayedLevel();
+
         btnPlay.setOnClickListener(v -> {
-            // Add Play element later
+            Intent intent = new Intent(this, GameBoard.class);
+            intent.putExtra(GameBoard.EXTRA_LEVEL_ID, l.id);
+            startActivity(intent);
         });
 
-        btnLevels.setOnClickListener(v -> {
-            // Add Levels element later
-        });
+        btnLevels.setOnClickListener(v -> openLevelSelect());
 
         btnProfile.setOnClickListener(v ->
                 startActivity(new Intent(this, ProfileActivity.class)));
@@ -68,12 +73,23 @@ public class MainMenuActivity extends AppCompatActivity implements SettingsFragm
             flSettingsContainer.setVisibility(View.VISIBLE);
         }
 
-        // Static placeholder stats until levels & stars are wired up
-        tvPlaySubtitle.setText(getString(R.string.home_play_subtitle, 1, "First Spark"));
-        tvLevelsStat.setText(getString(R.string.home_levels_stat, 0, 12));
-        tvStarsStat.setText(getString(R.string.home_stars_stat, 0, 36));
-        pbLevels.setMax(12);
-        pbLevels.setProgress(0);
+        tvPlaySubtitle.setText(getString(R.string.home_play_subtitle, l.id, l.name));
+        tvLevelsStat.setText(getString(R.string.home_levels_stat, data.getLevelsCompleted(), LevelRepository.getLevelCount()));
+        tvStarsStat.setText(getString(R.string.home_stars_stat, data.getCollectedStars(), LevelRepository.getLevelCount() * 3));
+        pbLevels.setMax(LevelRepository.getLevelCount() * 3);
+        pbLevels.setProgress(data.getCollectedStars());
+    }
+
+    @Override
+    protected void onRestart() {
+        super.onRestart();
+        data = new GameData(this);
+        Level l = data.getLastUnplayedLevel();
+        tvPlaySubtitle.setText(getString(R.string.home_play_subtitle, l.id, l.name));
+        tvLevelsStat.setText(getString(R.string.home_levels_stat, data.getLevelsCompleted(), LevelRepository.getLevelCount()));
+        tvStarsStat.setText(getString(R.string.home_stars_stat, data.getCollectedStars(), LevelRepository.getLevelCount() * 3));
+        pbLevels.setMax(LevelRepository.getLevelCount() * 3);
+        pbLevels.setProgress(data.getCollectedStars());
     }
 
     private void openSettings() {
@@ -89,6 +105,10 @@ public class MainMenuActivity extends AppCompatActivity implements SettingsFragm
                 .commit();
     }
 
+    private void openLevelSelect(){
+        startActivity(new Intent(this, LevelSelectActivity.class));
+    }
+
     private void closeSettings() {
         getSupportFragmentManager().popBackStack();
     }
@@ -100,6 +120,11 @@ public class MainMenuActivity extends AppCompatActivity implements SettingsFragm
 
     @Override
     public void onProgressReset() {
-        // Add progress reset UI update later
+        Level l = data.getLastUnplayedLevel();
+        tvPlaySubtitle.setText(getString(R.string.home_play_subtitle, l.id, l.name));
+        tvLevelsStat.setText(getString(R.string.home_levels_stat, data.getLevelsCompleted(), LevelRepository.getLevelCount()));
+        tvStarsStat.setText(getString(R.string.home_stars_stat, data.getCollectedStars(), LevelRepository.getLevelCount() * 3));
+        pbLevels.setMax(LevelRepository.getLevelCount() * 3);
+        pbLevels.setProgress(data.getCollectedStars());
     }
 }

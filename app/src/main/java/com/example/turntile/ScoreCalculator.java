@@ -6,10 +6,6 @@ public class ScoreCalculator {
     public static final int POINTS_PER_SECOND = 2;
     public static final int MIN_SCORE = 100;
 
-    public static final int THREE_STARS = 750;
-    public static final int TWO_STARS = 500;
-    public static final int ONE_STAR = 250;
-
     private ScoreCalculator() {
     }
 
@@ -18,10 +14,11 @@ public class ScoreCalculator {
         return Math.max(MIN_SCORE, score);
     }
 
-    public static int stars(int score) {
-        if (score >= THREE_STARS) return 3;
-        if (score >= TWO_STARS) return 2;
-        if (score >= ONE_STAR) return 1;
+    public static int stars(int score, Level level) {
+
+        if (score >= level.starScores[2]) return 3;
+        if (score >= level.starScores[1]) return 2;
+        if (score >= level.starScores[0]) return 1;
         return 0;
     }
 

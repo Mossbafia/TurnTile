@@ -1,0 +1,11 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools" android:id="@+id/levelCard" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="6dp" android:background="@drawable/level_card" android:foreground="?attr/selectableItemBackground" android:gravity="center" android:minHeight="128dp" android:orientation="vertical" android:padding="8dp">
+    <TextView android:id="@+id/txtLevelNumber" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/text_primary" android:textSize="30sp" android:textStyle="bold" tools:text="1"/>
+    <ImageView android:id="@+id/imgLocked" android:layout_width="36dp" android:layout_height="36dp" android:contentDescription="@string/locked" android:src="@drawable/ic_lock_big" android:visibility="gone"/>
+    <TextView android:id="@+id/txtLevelName" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:ellipsize="end" android:gravity="center" android:maxLines="2" android:textColor="@color/text_secondary" android:textSize="12sp" tools:text="First Spark"/>
+    <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:orientation="horizontal">
+        <ImageView android:id="@+id/star1" android:layout_width="18dp" android:layout_height="18dp" android:layout_marginHorizontal="1dp" android:contentDescription="@null" android:src="@drawable/ic_star_empty"/>
+        <ImageView android:id="@+id/star2" android:layout_width="18dp" android:layout_height="18dp" android:layout_marginHorizontal="1dp" android:contentDescription="@null" android:src="@drawable/ic_star_empty"/>
+        <ImageView android:id="@+id/star3" android:layout_width="18dp" android:layout_height="18dp" android:layout_marginHorizontal="1dp" android:contentDescription="@null" android:src="@drawable/ic_star_empty"/>
+    </LinearLayout>
+    <TextView android:id="@+id/txtInProgress" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="@string/in_progress" android:textColor="@color/accent" android:textSize="11sp" android:visibility="gone"/>
+</LinearLayout>

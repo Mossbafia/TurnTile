@@ -20,22 +20,17 @@ import androidx.core.content.ContextCompat;
  */
 public class LoginActivity extends AppCompatActivity {
 
-    public static final String PREFS_NAME = "username";
-    public static final String KEY_USERNAME = "username";
-
-    private SharedPreferences prefs;
+    GameData data;
     private ImageView ivCenterTile;
     private ImageView ivReceiverStem;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-
-        prefs = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
+        data = new GameData(this);
 
         // If a user already exists, skip login and go straight to the main menu.
-        String existingUser = prefs.getString(KEY_USERNAME, "");
-        if (!existingUser.trim().isEmpty()) {
+        if (data.hasPlayer()) {
             goToMainMenu();
             return;
         }
@@ -52,12 +47,12 @@ public class LoginActivity extends AppCompatActivity {
         saveButton.setOnClickListener(v -> {
             String username = usernameInput.getText().toString().trim();
 
-            if (username.length() < 2) {
-                usernameInput.setError("Your name needs at least 2 characters.");
+            String error = data.validateName(username);
+            if (error != null){
+                Toast.makeText(LoginActivity.this, error, Toast.LENGTH_SHORT).show();
                 return;
             }
-
-            prefs.edit().putString(KEY_USERNAME, username).apply();
+            data.setPlayerName(username);
             Toast.makeText(LoginActivity.this, "Username Saved Successfully!", Toast.LENGTH_SHORT).show();
 
             saveButton.setEnabled(false);

@@ -95,4 +95,17 @@ public class Color {
             default: return 0xFF7A7A7A; // unpowered pipe grey
         }
     }
+
+    public static String name(int color){
+        switch (color){
+            case RED: return "Red";
+            case BLUE: return "Blue";
+            case YELLOW: return "Yellow";
+            case PURPLE: return "Purple";
+            case CYAN: return "Cyan";
+            case ANY: return "Any color";
+            default: return "None";
+        }
+
+    }
 }

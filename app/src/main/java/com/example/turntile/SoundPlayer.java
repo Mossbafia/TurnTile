@@ -13,23 +13,7 @@ public final class SoundPlayer {
     private SoundPlayer() {
     }
 
-    public static void playRotate(Context context) {
-        // Audio file goes here (e.g. play(context, R.raw.sfx_rotate);)
-    }
-
-    public static void playPlace(Context context) {
-        // Audio file goes here (e.g. play(context, R.raw.sfx_place);)
-    }
-
-    public static void playConnect(Context context) {
-        // Audio file goes here (e.g. play(context, R.raw.sfx_connect);)
-    }
-
-    public static void playWin(Context context) {
-        // Audio file goes here (e.g. play(context, R.raw.sfx_win);)
-    }
-
-    private static void play(Context context, int soundResId) {
+    static void play(Context context, int soundResId) {
         SharedPreferences account = context.getSharedPreferences(
                 SettingsFragment.ACCOUNT_FILE, Context.MODE_PRIVATE);
         if (!account.getBoolean(SettingsFragment.KEY_SOUND_ENABLED, true)) {

@@ -8,6 +8,7 @@ public class Board {
     public final int cols;
 
     private final Tile[][] tiles;
+    private final ArrayList<Tile> tray = new ArrayList<>();
     private final ArrayList<Move> undoStack = new ArrayList<>();
     private int movecounter = 0;
 
@@ -18,21 +19,35 @@ public class Board {
     //Move class, used to handle undoing
     private static class Move {
         static final int ROTATE = 0;
+        static final int PLACE = 1;
+        static final int PICK_UP = 2;
         int type;
         int row;
         int col;
         int oldRotation;
         int oldStamp;
+        Tile piece;      // the piece that was placed or picked up
+        int trayIndex;   // where it was in the tray
     }
+
+    public boolean admin = false;
 
     public Board(Level level){
         rows = level.getRowCount();
-        cols = rows; //board always square
+        cols = level.getColumnCount();
         tiles = new Tile[rows][cols];
         for (int r = 0; r < rows; r++){
             String[] tile = level.rows[r].trim().split("\\s+"); //Regex used to fully wipe out whitespace
             for (int c = 0; c < cols; c++){
                 tiles[r][c] = parseTile(tile[c]);
+            }
+        }
+
+        if (level.extraTray != null) {
+            for (String extra : level.extraTray) {
+                Tile t = parseTile(extra + "0");
+                t.movable = true;
+                tray.add(t);
             }
         }
 
@@ -48,31 +63,52 @@ public class Board {
         return tiles[r][c];
     }
 
+    public ArrayList<Tile> getTray() {
+        return tray;
+    }
+
     static Tile parseTile(String tile){
         boolean locked = tile.contains("!");
-        String t = tile.replace("!", ""); //Remove the ! to parse properly
+        boolean inTray = tile.contains("^");
+        String t = tile.replace("!", "").replace("^", "");; //Remove the ! and or ^ to parse properly
         char first = t.charAt(0);
+        Tile returntile;
         switch (first) {
+            case '-':
+                returntile = new Tile(Tile.EMPTYSLOT, 'D', Color.NONE, 0, locked);
+                break;
             case '_':
-                return new Tile(Tile.WALL, 'D', Color.NONE, 0, locked);
-            case '|': case 'L': case'T': case'X':
-                return new Tile(Tile.PIPE, first, Color.NONE, Integer.parseInt(String.valueOf(t.charAt(1))), locked);
+                returntile = new  Tile(Tile.WALL, 'D', Color.NONE, 0, locked);
+                break;
+            case 'I': case 'L': case'T': case'X':
+                returntile = new Tile(Tile.PIPE, first, Color.NONE, Integer.parseInt(String.valueOf(t.charAt(1))), locked);
+                break;
             case 'B':
-                return new Tile(Tile.BRIDGE, Tile.CROSS, Color.NONE, Integer.parseInt(String.valueOf(t.charAt(1))), locked);
+                returntile = new Tile(Tile.BRIDGE, Tile.CROSS, Color.NONE, Integer.parseInt(String.valueOf(t.charAt(1))), locked);
+                break;
             case '+':
-                return new Tile(Tile.MIXER, Tile.T, Color.NONE, Integer.parseInt(String.valueOf(t.charAt(1))), locked);
+                returntile = new Tile(Tile.MIXER, Tile.T, Color.NONE, Integer.parseInt(String.valueOf(t.charAt(1))), locked);
+                break;
             case '/':
-                return new Tile(Tile.SPLITTER, Tile.CROSS, Color.NONE, Integer.parseInt(String.valueOf(t.charAt(1))), locked);
+                returntile = new Tile(Tile.SPLITTER, Tile.T, Color.NONE, Integer.parseInt(String.valueOf(t.charAt(1))), locked);
+                break;
             case 'S':
-                return new Tile(Tile.SOURCE, Tile.DOT, Color.fromChar(t.charAt(1)), Integer.parseInt(String.valueOf(t.charAt(2))), locked);
+                returntile = new Tile(Tile.SOURCE, t.charAt(2), Color.fromChar(t.charAt(1)), Integer.parseInt(String.valueOf(t.charAt(3))), locked);
+                break;
             case 'E':
-                return new Tile(Tile.END, t.charAt(2), Color.fromChar(t.charAt(1)), Integer.parseInt(String.valueOf(t.charAt(3))), locked);
+                returntile = new Tile(Tile.END, t.charAt(2), Color.fromChar(t.charAt(1)), Integer.parseInt(String.valueOf(t.charAt(3))), locked);
+                break;
             default: throw new IllegalArgumentException("Unknown tile: " + tile);
         }
+        returntile.movable = inTray;
+        return returntile;
     }
 
     public boolean rotate(int r, int c){
         Tile t = tiles[r][c];
+        if (t.type == Tile.EMPTYSLOT || t.type == Tile.WALL){
+            return false;
+        }
         if (t.locked) {return false;} //cannot rotate if locked
         Move m = new Move();
         m.type = Move.ROTATE;
@@ -83,6 +119,49 @@ public class Board {
         undoStack.add(m);
         t.rotateClockwise();
         t.stamp = ++movecounter;
+        simulate();
+        return true;
+    }
+
+    public boolean place(int trayIndex, int r, int c) {
+        if (trayIndex < 0 || trayIndex >= tray.size() || tiles[r][c].type != Tile.EMPTYSLOT) {
+            return false;
+        }
+        Tile piece;
+        if(!admin) {
+            piece = tray.remove(trayIndex);
+        }
+        else{
+            piece = tray.get(trayIndex);
+        }
+        piece.movable = true;
+        piece.stamp = ++movecounter;
+        tiles[r][c] = piece;
+        Move m = new Move();
+        m.type = Move.PLACE;
+        m.row = r;
+        m.col = c;
+        m.piece = piece;
+        m.trayIndex = trayIndex;
+        undoStack.add(m);
+        simulate();
+        return true;
+    }
+
+    public boolean pickUp(int r, int c) {
+        Tile t = tiles[r][c];
+        if (!t.movable || t.type == Tile.EMPTYSLOT || t.type == Tile.WALL) {
+            return false;
+        }
+        tiles[r][c] = new Tile(Tile.EMPTYSLOT, 'D', Color.RED, 0, false);
+        tray.add(t);
+        Move m = new Move();
+        m.type = Move.PICK_UP;
+        m.row = r;
+        m.col = c;
+        m.piece = t;
+        m.trayIndex = tray.size() - 1;
+        undoStack.add(m);
         simulate();
         return true;
     }
@@ -99,6 +178,18 @@ public class Board {
                 Tile t = tiles[m.row][m.col];
                 t.rotation = m.oldRotation;
                 t.stamp = m.oldStamp;
+                break;
+            case Move.PLACE:
+                tiles[m.row][m.col] = new Tile(Tile.EMPTYSLOT, 'D', Color.RED, 0, false);// Replace slot with empty hole again
+                int index = Math.min(m.trayIndex, tray.size());
+                if(!admin) {
+                    tray.add(index, m.piece);
+                }
+                break;
+            case Move.PICK_UP:
+                tray.remove(m.piece);
+                m.piece.stamp = ++movecounter;
+                tiles[m.row][m.col] = m.piece;
                 break;
         }
         simulate();
@@ -398,19 +489,24 @@ public class Board {
     }
 
     //For saving unfinished levels
-    public String serialize(){
+    public String serialize() {
         StringBuilder sb = new StringBuilder();
         sb.append(rows).append('x').append(cols).append('|').append(movecounter).append('|');
-        for (int r=0; r<rows; r++){
-            for (int c=0; c<cols; c++){
-                if (r > 0 || c > 0) sb.append(';');
+        for (int r = 0; r < rows; r++) {
+            for (int c = 0; c < cols; c++) {
                 sb.append(tiles[r][c].encode());
+                sb.append(';');
             }
+        }
+        sb.append('|');
+        for (int i = 0; i < tray.size(); i++) {
+            sb.append(tray.get(i).encode());
+            sb.append(';');
         }
         return sb.toString();
     }
 
-    //load level!
+    /** Loads text made by serialize(). Returns false if it doesn't fit this level. */
     public boolean restore(String text) {
         try {
             String[] parts = text.split("\\|", -1);
@@ -419,6 +515,9 @@ public class Board {
                 return false;
             }
             String[] cells = parts[2].split(";");
+            for (String p : cells){
+                System.out.println(p);
+            }
             if (cells.length != rows * cols) return false;
             Tile[][] loaded = new Tile[rows][cols];
             for (int i = 0; i < cells.length; i++) {
@@ -433,6 +532,8 @@ public class Board {
             for (int r = 0; r < rows; r++) {
                 System.arraycopy(loaded[r], 0, tiles[r], 0, cols);
             }
+            tray.clear();
+            tray.addAll(loadedTray);
             movecounter = Integer.parseInt(parts[1]);
             undoStack.clear();
             simulate();

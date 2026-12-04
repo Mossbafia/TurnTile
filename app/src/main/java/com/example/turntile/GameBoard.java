@@ -19,9 +19,23 @@ import java.util.Random;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
+/**
+ * Screen 4 - The puzzle.
+ *
+ * Receives the level id as an intent extra, builds the board, and handles:
+ *  - tapping a tile to rotate it (costs points)
+ *  - picking a tray piece and tapping an empty slot to place it; long-press to take it back
+ *  - undo (free, but doesn't give points back) and restart
+ *  - a one-second timer on a background thread (ExecutorService + Thread.sleep + runOnUiThread)
+ *  - saving an unfinished level when leaving, and resuming it next time
+ *  - opening ResultsActivity with the score when every receiver is powered
+ */
 public class GameBoard extends AppCompatActivity {
+
     public static final String EXTRA_LEVEL_ID = "com.example.turntile.LEVEL_ID";
     private static final long RESULTS_DELAY_MS = 900;
+
+    private GameData data;
     private Level level;
     private Board board;
 
@@ -60,15 +74,61 @@ public class GameBoard extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_game_board);
+        ScreenInsets.apply(findViewById(R.id.main));
 
-        level = new Level(1, "First Spark",
-                new String[]{
-                        "_   _   _   _   _",
-                        "_   _   _   _   _",
-                        "Sr1 |0  |1!  |0  ErD0",
-                        "_   _   _   _   _",
-                        "_   _   _   _   _"
-                });
+        if(getIntent().getBooleanExtra("admin", false)){
+            System.out.println("ADMIN!");
+            String[] allTiles = {
+                    // Empty / Wall
+                    "-", "_",
+
+                    // Pipes
+                    "i0", "L0", "T0", "X0",
+
+                    // Special pipes
+                    "B0", "+0", "/0",
+
+                    // Sources
+                    "SrD0", "Sri0", "SrL0", "SrT0", "SrX0",
+                    "SgD0", "Sgi0", "SgL0", "SgT0", "SgX0",
+                    "SbD0", "Sbi0", "SbL0", "SbT0", "SbX0",
+                    "SyD0", "Syi0", "SyL0", "SyT0", "SyX0",
+                    "SpD0", "Spi0", "SpL0", "SpT0", "SpX0",
+                    "ScD0", "Sci0", "ScL0", "ScT0", "ScX0",
+                    "S*D0", "S*i0", "S*L0", "S*T0", "S*X0",
+
+                    // Receivers
+                    "ErD0", "Eri0", "ErL0", "ErT0", "ErX0",
+                    "EgD0", "Egi0", "EgL0", "EgT0", "EgX0",
+                    "EbD0", "Ebi0", "EbL0", "EbT0", "EbX0",
+                    "EyD0", "Eyi0", "EyL0", "EyT0", "EyX0",
+                    "EpD0", "Epi0", "EpL0", "EpT0", "EpX0",
+                    "EcD0", "Eci0", "EcL0", "EcT0", "EcX0",
+                    "E*D0", "E*i0", "E*L0", "E*T0", "E*X0"
+            };
+
+            level = new Level(0, "TESTMAP",
+                    new String[]{
+                            "-   -   -   -   -   -   -",
+                            "-   -   -   -   -   -   -",
+                            "-   -   -   -   -   -   -",
+                            "-   -   -   -   -   -   -",
+                            "-   -   -   -   -   -   -",
+                            "-   -   -   -   -   -   -",
+                            "-   -   -   -   -   -   -"
+                    }, allTiles, new int[]{600, 800, 900});
+        }
+        else {
+
+            data = new GameData(this);
+
+            int levelId = getIntent().getIntExtra(EXTRA_LEVEL_ID, -1);
+            level = LevelRepository.getLevel(levelId);
+            if (level == null || !data.isUnlocked(levelId)) {
+                showLoadError();
+                return;
+            }
+        }
         findViews();
         startLevel(true);
     }
@@ -104,14 +164,30 @@ public class GameBoard extends AppCompatActivity {
     /** Sets up the board. When allowResume is true, a saved unfinished attempt is loaded. */
     private void startLevel(boolean allowResume) {
         board = new Board(level);
+        if(getIntent().getBooleanExtra("admin", false)){
+            board.admin = true;
+        }
         won = false;
         selectedTray = -1;
         seconds = 0;
         rotations = 0;
         altered = false;
 
-        boolean resumed = false;
+        if(!getIntent().getBooleanExtra("admin", false)) {
 
+            boolean resumed = false;
+            if (allowResume && data.hasLevelState(level.id)) {
+                resumed = board.restore(data.getLevelState(level.id));
+                System.out.println(resumed);
+                if (resumed) {
+                    seconds = data.getLevelStateSeconds(level.id);
+                    rotations = data.getLevelStateRotations(level.id);
+                    altered = true;
+                    showToast(getString(R.string.resumed));
+                }
+            }
+        }
+        hasTray = !board.getTray().isEmpty() || countTiles(Tile.EMPTYSLOT) > 0;
         totalReceivers = countTiles(Tile.END);
         lastSatisfied = board.countSatisfiedEnds();
 
@@ -121,6 +197,7 @@ public class GameBoard extends AppCompatActivity {
 
         // The board area only has a size after layout, so build the tiles then.
         boardArea.post(this::buildBoard);
+        buildTray();
         updateHud();
     }
 
@@ -182,14 +259,56 @@ public class GameBoard extends AppCompatActivity {
         }
     }
 
+    private void buildTray() {
+        trayLayout.removeAllViews();
+        if (!hasTray) return;
+        int size = getResources().getDimensionPixelSize(R.dimen.tray_tile_size);
+        int gap = (int) (8 * getResources().getDisplayMetrics().density);
+        for (int i = 0; i < board.getTray().size(); i++) {
+            TileView piece = new TileView(this);
+            piece.drawTrayTile(board.getTray().get(i), i == selectedTray);
+            piece.setContentDescription(board.getTray().get(i).describe());
+            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(size, size);
+            params.setMarginEnd(gap);
+            trayLayout.addView(piece, params);
+            final int index = i;
+            piece.setOnClickListener(v -> onTrayPieceTapped(index));
+        }
+        txtTrayLabel.setText(board.getTray().isEmpty() ? R.string.tray_empty : R.string.tray_label);
+    }
+
     // ------------------------------------------------------------------
     // Player input
     // ------------------------------------------------------------------
 
+    private void onTrayPieceTapped(int index) {
+        if (won) return;
+        selectedTray = (selectedTray == index) ? -1 : index;
+        buildTray();
+    }
 
     private void onTileTapped(int r, int c) {
+        updateHud();
         if (won) return;
         Tile tile = board.getTile(r, c);
+
+        if (tile.type == Tile.EMPTYSLOT) {
+            if (selectedTray < 0) {
+                showToast(getString(R.string.pick_piece_first));
+                SoundPlayer.play(this, R.raw.sfx_error);
+                return;
+            }
+            if (board.place(selectedTray, r, c)) {
+                selectedTray = -1;
+                altered = true;
+                buildTray();
+                refreshBoard();
+                tileViews[r][c].playPlaceAnimation();
+                SoundPlayer.play(this, R.raw.sfx_place);
+                afterMove();
+            }
+            return;
+        }
 
         if (!tile.locked) {
             board.rotate(r, c);
@@ -198,22 +317,23 @@ public class GameBoard extends AppCompatActivity {
             altered = true;
             refreshBoard();
             tileViews[r][c].playRotateAnimation();
-            //SoundPlayer.play(this, R.raw.sfx_rotate);
+            SoundPlayer.play(this, R.raw.sfx_rotate);
             afterMove();
-        } else if (tile.locked) {
+        } else {
             tileViews[r][c].playLockedAnimation();
             showToast(getString(R.string.tile_locked));
         }
-        // Sources, receivers and blank floor do nothing when tapped.
     }
 
     /** Long-press a piece that came from the tray to put it back. */
     private boolean onTileLongPressed(int r, int c) {
         if (won) return false;
+        if (!board.pickUp(r, c)) return false;
         selectedTray = -1;
         altered = true;
+        buildTray();
         refreshBoard();
-        //SoundPlayer.play(this, R.raw.sfx_place);
+        SoundPlayer.play(this, R.raw.sfx_place);
         afterMove();
         return true;
     }
@@ -226,8 +346,9 @@ public class GameBoard extends AppCompatActivity {
         }
         // Undo is free, but rotations already made still count against the score.
         selectedTray = -1;
+        buildTray();
         refreshBoard();
-        //SoundPlayer.play(this, R.raw.sfx_rotate);
+        SoundPlayer.play(this, R.raw.sfx_rotate);
         afterMove();
     }
 
@@ -238,6 +359,7 @@ public class GameBoard extends AppCompatActivity {
                 .setMessage(R.string.restart_message)
                 .setNegativeButton(R.string.cancel, null)
                 .setPositiveButton(R.string.restart, (dialog, which) -> {
+                    data.clearLevelState(level.id);
                     startLevel(false);
                 })
                 .show();
@@ -248,7 +370,7 @@ public class GameBoard extends AppCompatActivity {
         int satisfiedNow = board.countSatisfiedEnds();
         boolean solved = board.isSolved();
         if (satisfiedNow > lastSatisfied && !solved) {
-            //SoundPlayer.play(this, R.raw.sfx_connect);
+            SoundPlayer.play(this, R.raw.sfx_connect);
         }
         lastSatisfied = satisfiedNow;
         updateHud();
@@ -258,6 +380,7 @@ public class GameBoard extends AppCompatActivity {
     }
 
     private void updateHud() {
+        totalReceivers = countTiles(Tile.END);
         int score = ScoreCalculator.score(rotations, seconds);
         txtScore.setText(String.valueOf(score));
         txtTime.setText(getString(R.string.time_and_turns, ScoreCalculator.formatTime(seconds), rotations));
@@ -269,19 +392,37 @@ public class GameBoard extends AppCompatActivity {
     // ------------------------------------------------------------------
 
     private void onLevelWon() {
+        if(getIntent().getBooleanExtra("admin", false)){
+            return;
+        }
         won = true;
         stopTimer();
         btnUndo.setEnabled(false);
         btnRestart.setEnabled(false);
 
         int score = ScoreCalculator.score(rotations, seconds);
-        int stars = ScoreCalculator.stars(score);
+        int stars = ScoreCalculator.stars(score, level);
+        boolean newBest = data.saveResult(level.id, score, stars);
+        data.addToTotals(sessionSeconds, sessionRotations);
         sessionSeconds = 0;
         sessionRotations = 0;
-        //SoundPlayer.play(this, R.raw.sfx_win);
+        SoundPlayer.play(this, R.raw.sfx_win);
 
         final int finalSeconds = seconds;
         final int finalRotations = rotations;
+        // Short pause so the player sees the finished board, then show results.
+        boardGrid.postDelayed(() -> {
+            if (isFinishing() || isDestroyed()) return;
+            Intent intent = new Intent(this, ResultsActivity.class);
+            intent.putExtra(ResultsActivity.EXTRA_LEVEL_ID, level.id);
+            intent.putExtra(ResultsActivity.EXTRA_SCORE, score);
+            intent.putExtra(ResultsActivity.EXTRA_STARS, stars);
+            intent.putExtra(ResultsActivity.EXTRA_SECONDS, finalSeconds);
+            intent.putExtra(ResultsActivity.EXTRA_ROTATIONS, finalRotations);
+            intent.putExtra(ResultsActivity.EXTRA_NEW_BEST, newBest);
+            startActivity(intent);
+            finish();
+        }, RESULTS_DELAY_MS);
     }
 
     // ------------------------------------------------------------------
@@ -337,6 +478,10 @@ public class GameBoard extends AppCompatActivity {
         stopTimer();
         if (board == null) return;
         // Remember an unfinished level so it can be resumed later.
+        if (!won && altered) {
+            data.saveLevelState(level.id, board.serialize(), seconds, rotations);
+        }
+        data.addToTotals(sessionSeconds, sessionRotations);
         sessionSeconds = 0;
         sessionRotations = 0;
     }

@@ -68,6 +68,14 @@ public class TileView extends FrameLayout {
         draw(tile, armColors, board.getCenterColor(r,c), board.isRecieverSatisfied(r,c));
     }
 
+    public void drawTrayTile(Tile tile, boolean selected) {
+        draw(tile, new int[4], Color.NONE, false);
+        if (selected) {
+            highlight.setImageResource(R.drawable.tile_selected);
+            highlight.setVisibility(VISIBLE);
+        }
+    }
+
     public void draw(Tile tile, int[] armColors, int centerColor, boolean satisfied){
         // Reset everything, then switch on what this tile needs.
         for (ImageView arm : arms) arm.setVisibility(GONE);

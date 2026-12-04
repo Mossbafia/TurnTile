@@ -311,7 +311,7 @@
                 android:layout_height="6dp"
                 android:layout_marginTop="8dp"
                 android:max="12"
-                android:progress="0"
+                android:progress="5"
                 android:progressDrawable="@drawable/progress_custom_horizontal" />
 
             <!-- Big Gold Hero Play Button -->

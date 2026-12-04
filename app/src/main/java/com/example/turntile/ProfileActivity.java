@@ -2,6 +2,7 @@ package com.example.turntile;
 
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.os.Build;
 import android.os.Bundle;
 import android.text.InputFilter;
 import android.text.InputType;
@@ -18,6 +19,8 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 
+import java.time.Duration;
+
 /**
  * Profile screen.
  * Shows the player's centered name, general stats, top 3 best levels,
@@ -25,7 +28,7 @@ import androidx.core.content.ContextCompat;
  */
 public class ProfileActivity extends AppCompatActivity {
 
-    private SharedPreferences prefs;
+    GameData data;
     private TextView txtName;
     private TextView txtLevels;
     private TextView txtStars;
@@ -36,11 +39,11 @@ public class ProfileActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        data = new GameData(this);
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_profile);
         ScreenInsets.apply(findViewById(R.id.main));
-        prefs = getSharedPreferences(LoginActivity.PREFS_NAME, MODE_PRIVATE);
 
         ImageButton btnBack = findViewById(R.id.btnBack);
         Button btnChangeName = findViewById(R.id.btnChangeName);
@@ -51,7 +54,6 @@ public class ProfileActivity extends AppCompatActivity {
         txtTime = findViewById(R.id.txtStatTime);
         txtRotations = findViewById(R.id.txtStatRotations);
         txtTotalScore = findViewById(R.id.txtStatTotalScore);
-        levelBestList = findViewById(R.id.levelBestList);
 
         btnBack.setOnClickListener(v -> finish());
         btnChangeName.setOnClickListener(v -> showChangeNameDialog());
@@ -60,28 +62,39 @@ public class ProfileActivity extends AppCompatActivity {
         showProfile();
     }
 
-    private void showProfile() {
-        String username = prefs.getString(LoginActivity.KEY_USERNAME, "Player");
+    @Override
+    protected void onRestart() {
+        data = new GameData(this);
+        String username = data.getPlayerName();
         txtName.setText(username);
+        txtLevels.setText(getString(R.string.stat_levels, data.getLevelsCompleted(), LevelRepository.getLevelCount()));
+        txtStars.setText(getString(R.string.stat_stars, data.getCollectedStars(), LevelRepository.getLevelCount() * 3));
+        int totalSeconds = data.getTotalPlaySeconds();
+        int hours = totalSeconds / 3600;
+        int minutes = (totalSeconds % 3600) / 60;
+        int seconds = totalSeconds % 60;
+        txtTime.setText(getString(R.string.stat_time, String.format("%02d:%02d:%02d", hours, minutes, seconds)));
+        txtRotations.setText(getString(R.string.stat_rotations, data.getTotalRotations()));
+        txtTotalScore.setText(getString(R.string.stat_total_score, data.getTotalScore()));
+        super.onRestart();
+    }
 
-        // Placeholder stats until level progression is wired up
-        txtLevels.setText(getString(R.string.stat_levels, 0, 12));
-        txtStars.setText(getString(R.string.stat_stars, 0, 36));
-        txtTime.setText(getString(R.string.stat_time, "0:00"));
-        txtRotations.setText(getString(R.string.stat_rotations, 0));
-        txtTotalScore.setText(getString(R.string.stat_total_score, 0));
-
-        // Populate top 3 played levels once LevelRepository is added
-        levelBestList.removeAllViews();
-        TextView empty = new TextView(this);
-        empty.setText(R.string.no_levels_played);
-        empty.setTextColor(ContextCompat.getColor(this, R.color.text_slate));
-        empty.setTextSize(14);
-        levelBestList.addView(empty);
+    private void showProfile() {
+        String username = data.getPlayerName();
+        txtName.setText(username);
+        txtLevels.setText(getString(R.string.stat_levels, data.getLevelsCompleted(), LevelRepository.getLevelCount()));
+        txtStars.setText(getString(R.string.stat_stars, data.getCollectedStars(), LevelRepository.getLevelCount() * 3));
+        int totalSeconds = data.getTotalPlaySeconds();
+        int hours = totalSeconds / 3600;
+        int minutes = (totalSeconds % 3600) / 60;
+        int seconds = totalSeconds % 60;
+        txtTime.setText(getString(R.string.stat_time, String.format("%02d:%02d:%02d", hours, minutes, seconds)));
+        txtRotations.setText(getString(R.string.stat_rotations, data.getTotalRotations()));
+        txtTotalScore.setText(getString(R.string.stat_total_score, data.getTotalScore()));
     }
 
     private void showChangeNameDialog() {
-        String currentName = prefs.getString(LoginActivity.KEY_USERNAME, "");
+        String currentName = data.getPlayerName();
         EditText input = new EditText(this);
         input.setHint(R.string.name_hint);
         input.setTextColor(ContextCompat.getColor(this, R.color.text_cream));
@@ -109,11 +122,12 @@ public class ProfileActivity extends AppCompatActivity {
             DialogStyler.styleConfirm(this, dialog);
             dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
                 String name = input.getText().toString().trim();
-                if (name.length() < 2) {
-                    input.setError("Your name needs at least 2 characters.");
+                String error = data.validateName(name);
+                if (error != null){
+                    Toast.makeText(ProfileActivity.this, error, Toast.LENGTH_SHORT).show();
                     return;
                 }
-                prefs.edit().putString(LoginActivity.KEY_USERNAME, name).apply();
+                data.setPlayerName(name);
                 dialog.dismiss();
                 Toast.makeText(this, R.string.name_saved, Toast.LENGTH_SHORT).show();
                 showProfile();
@@ -128,9 +142,7 @@ public class ProfileActivity extends AppCompatActivity {
                 .setMessage(R.string.clear_profile_message)
                 .setNegativeButton(R.string.cancel, null)
                 .setPositiveButton(R.string.clear, (d, which) -> {
-                    prefs.edit().clear().apply();
-                    getSharedPreferences(SettingsFragment.ACCOUNT_FILE, MODE_PRIVATE).edit().clear().apply();
-                    getSharedPreferences(SettingsFragment.LEVELS_FILE, MODE_PRIVATE).edit().clear().apply();
+                    data.resetAll();
                     Intent intent = new Intent(this, LoginActivity.class);
                     intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                     startActivity(intent);

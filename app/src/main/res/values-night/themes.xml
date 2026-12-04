@@ -6,4 +6,5 @@
         <item name="colorSecondary">@color/accent</item>
         <item name="android:windowBackground">@color/menu_bg</item>
     </style>
+    <style name="Theme.TurnTile" parent="Base.Theme.TurnTile" />
 </resources>

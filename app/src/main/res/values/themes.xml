@@ -6,6 +6,30 @@
         <item name="colorSecondary">@color/accent</item>
         <item name="android:windowBackground">@color/menu_bg</item>
     </style>
+    <!--  Big menu buttons  -->
+    <style name="TurnTile.MenuButton" parent="Widget.Material3.Button">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">64dp</item>
+        <item name="android:layout_marginTop">12dp</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="cornerRadius">12dp</item>
+    </style>
+    <!--  Secondary buttons (outlined)  -->
+    <style name="TurnTile.SecondaryButton" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="strokeColor">@color/text_secondary</item>
+        <item name="cornerRadius">12dp</item>
+    </style>
+    <style name="TurnTile.Title" parent="">
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">28sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="TurnTile.Body" parent="">
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:textSize">16sp</item>
+    </style>
 
     <style name="Theme.TurnTile" parent="Base.Theme.TurnTile" />
 </resources>

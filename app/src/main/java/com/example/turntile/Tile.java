@@ -12,7 +12,7 @@ public class Tile {
     public static final int END = 7; //color reciever
 
     public static final char DOT = 'D'; //starts / ends
-    public static final char STRAIGHT = '|';
+    public static final char STRAIGHT = 'I';
     public static final char CORNER = 'L';
     public static final char T = 'T';
     public static final char CROSS = 'X';
@@ -29,6 +29,8 @@ public class Tile {
     public int rotation; //int in 90 deg rotations
     public boolean locked; //can it be altered?
     public int stamp; //Move number when last altered
+
+    public boolean movable; //Used to track if tile came from tray
 
     public Tile(int type, char shape, int color, int rotation, boolean locked){
         this.type = type;
@@ -97,7 +99,7 @@ public class Tile {
 
     public String encode() {
         return type + "," + shape + "," + color + "," + rotation + ","
-                + (locked ? 1 : 0) + "," + stamp;
+                + locked + "," + stamp + "," + movable;
     }
 
     public static Tile decode(String text) {
@@ -105,7 +107,42 @@ public class Tile {
         Tile t = new Tile(Integer.parseInt(p[0]), p[1].charAt(0),
                 Integer.parseInt(p[2]), Integer.parseInt(p[3]), Boolean.parseBoolean(p[4]));
         t.stamp = Integer.parseInt(p[5]);
+        t.movable = Boolean.parseBoolean(p[6]);
         return t;
     }
 
+    public String describe(){
+        switch (type){
+            case BRIDGE: return "Bridge";
+            case MIXER: return "Mixer";
+            case SPLITTER: return "Splitter";
+            case SOURCE:
+                switch (shape){
+                    case DOT: return Color.name(color) + " source";
+                    case STRAIGHT: return "Double " + Color.name(color) + " source";
+                    case CORNER: return "Double Corner " + Color.name(color) + " source";
+                    case T: return "Triple " + Color.name(color) + " source";
+                    case CROSS: return "Quadruple " + Color.name(color) + " source";
+                    default: return "Pipe " + Color.name(color) + " source";
+                }
+            case END:
+                switch (shape){
+                    case DOT: return Color.name(color) + " end point";
+                    case STRAIGHT: return "Double " + Color.name(color) + " end point";
+                    case CORNER: return "Double Corner " + Color.name(color) + " end point";
+                    case T: return "Triple " + Color.name(color) + " end point";
+                    case CROSS: return "Quadruple " + Color.name(color) + " end point";
+                    default: return "Pipe " + Color.name(color) + " end point";
+                }
+            case PIPE:
+                switch (shape){
+                    case STRAIGHT: return "Straight";
+                    case CORNER: return "Corner";
+                    case T: return "Tee";
+                    case CROSS: return "Cross";
+                    default: return "Pipe";
+                }
+            default: return "Empty";
+        }
+    }
 }

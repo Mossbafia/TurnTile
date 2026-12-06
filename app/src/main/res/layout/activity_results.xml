@@ -1,18 +1,169 @@
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools" android:id="@+id/main" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" tools:context=".ResultsActivity">
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:orientation="vertical" android:padding="@dimen/screen_padding">
-        <TextView style="@style/TurnTile.Title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/level_complete" android:textSize="32sp"/>
-        <TextView android:id="@+id/txtResultLevel" style="@style/TurnTile.Body" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" tools:text="Level 3: Branching Out"/>
-        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:orientation="horizontal">
-            <ImageView android:id="@+id/resultStar1" android:layout_width="64dp" android:layout_height="64dp" android:layout_marginHorizontal="4dp" android:contentDescription="@null" android:src="@drawable/ic_star_empty"/>
-            <ImageView android:id="@+id/resultStar2" android:layout_width="64dp" android:layout_height="64dp" android:layout_marginHorizontal="4dp" android:contentDescription="@null" android:src="@drawable/ic_star_empty"/>
-            <ImageView android:id="@+id/resultStar3" android:layout_width="64dp" android:layout_height="64dp" android:layout_marginHorizontal="4dp" android:contentDescription="@null" android:src="@drawable/ic_star_empty"/>
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/menu_bg"
+    android:fillViewport="true"
+    tools:context=".ResultsActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/level_complete"
+            android:textColor="@color/text_cream"
+            android:textSize="32sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/txtResultLevel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textColor="@color/text_slate"
+            android:textSize="16sp"
+            tools:text="Level 1: Light it up!" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/resultStar1"
+                android:layout_width="60dp"
+                android:layout_height="60dp"
+                android:layout_marginHorizontal="4dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_star_empty" />
+
+            <ImageView
+                android:id="@+id/resultStar2"
+                android:layout_width="60dp"
+                android:layout_height="60dp"
+                android:layout_marginHorizontal="4dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_star_empty" />
+
+            <ImageView
+                android:id="@+id/resultStar3"
+                android:layout_width="60dp"
+                android:layout_height="60dp"
+                android:layout_marginHorizontal="4dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_star_empty" />
         </LinearLayout>
-        <TextView android:id="@+id/txtResultScore" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:textColor="@color/accent" android:textSize="48sp" android:textStyle="bold" tools:text="860"/>
-        <TextView android:id="@+id/txtNewBest" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/new_best" android:textColor="@color/power_green" android:textSize="16sp" android:textStyle="bold" android:visibility="gone"/>
-        <TextView android:id="@+id/txtResultDetails" style="@style/TurnTile.Body" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:gravity="center" tools:text="Time 0:42 • 4 turns\nBest score: 860"/>
-        <Button android:id="@+id/btnNextLevel" style="@style/TurnTile.MenuButton" android:layout_marginTop="32dp" android:text="@string/next_level"/>
-        <Button android:id="@+id/btnReplay" style="@style/TurnTile.SecondaryButton" android:layout_width="match_parent" android:layout_height="56dp" android:layout_marginTop="12dp" android:text="@string/replay"/>
-        <Button android:id="@+id/btnShare" style="@style/TurnTile.SecondaryButton" android:layout_width="match_parent" android:layout_height="56dp" android:layout_marginTop="12dp" android:text="@string/share_score"/>
-        <Button android:id="@+id/btnLevelSelect" style="@style/TurnTile.SecondaryButton" android:layout_width="match_parent" android:layout_height="56dp" android:layout_marginTop="12dp" android:text="@string/back_to_levels"/>
+
+        <TextView
+            android:id="@+id/txtResultScore"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:textColor="@color/play_gold"
+            android:textSize="48sp"
+            android:textStyle="bold"
+            tools:text="971" />
+
+        <TextView
+            android:id="@+id/txtNewBest"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/new_best"
+            android:textColor="@color/new_best_green"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/txtResultDetails"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:textColor="@color/text_slate"
+            android:textSize="15sp"
+            tools:text="Time 0:07 • 1 turns\nBest score: 983" />
+
+        <Button
+            android:id="@+id/btnNextLevel"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="28dp"
+            android:background="@drawable/btn_play_gold"
+            android:fontFamily="@font/fredoka"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:text="@string/next_level"
+            android:textColor="@color/play_text"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            app:backgroundTint="@null" />
+
+        <Button
+            android:id="@+id/btnReviewBoard"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/btn_secondary_card"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:text="@string/review_board"
+            android:textColor="@color/text_cream"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:backgroundTint="@null" />
+
+        <Button
+            android:id="@+id/btnReplay"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/btn_secondary_card"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:text="@string/replay"
+            android:textColor="@color/text_cream"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:backgroundTint="@null" />
+
+        <Button
+            android:id="@+id/btnShare"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/btn_secondary_card"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:text="@string/share_score"
+            android:textColor="@color/text_cream"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:backgroundTint="@null" />
+
+        <Button
+            android:id="@+id/btnLevelSelect"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/btn_secondary_card"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:text="@string/back_to_levels"
+            android:textColor="@color/text_cream"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:backgroundTint="@null" />
+
     </LinearLayout>
 </ScrollView>

@@ -36,7 +36,20 @@
     <color name="text_secondary">#FFB0B0B0</color>
     <color name="accent">#FFFFC107</color>
     <color name="danger">#FFE57373</color>
+    <color name="new_best_green">#4ADE80</color>
     <color name="scrim">#B3000000</color>
+
+    <!-- Saved difficulty badge palette -->
+    <color name="badge_locked_fill">#1A222E</color>
+    <color name="badge_locked_stroke">#384558</color>
+    <color name="badge_easy_fill">#4E9F76</color>
+    <color name="badge_easy_stroke">#9AE6B4</color>
+    <color name="badge_medium_fill">#C9A83B</color>
+    <color name="badge_medium_stroke">#FEF08A</color>
+    <color name="badge_hard_fill">#D4834A</color>
+    <color name="badge_hard_stroke">#FED7AA</color>
+    <color name="badge_expert_fill">#D66872</color>
+    <color name="badge_expert_stroke">#FECACA</color>
 
     <!--  Power colours (the same values are in PowerColor.java)  -->
     <color name="power_red">#FFE53935</color>

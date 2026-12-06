@@ -33,6 +33,9 @@ import java.util.concurrent.Executors;
 public class GameBoard extends AppCompatActivity {
 
     public static final String EXTRA_LEVEL_ID = "com.example.turntile.LEVEL_ID";
+    public static final String EXTRA_REVIEW_STATE = "com.example.turntile.REVIEW_STATE";
+    public static final String EXTRA_REVIEW_SECONDS = "com.example.turntile.REVIEW_SECONDS";
+    public static final String EXTRA_REVIEW_ROTATIONS = "com.example.turntile.REVIEW_ROTATIONS";
     private static final long RESULTS_DELAY_MS = 900;
 
     private GameData data;
@@ -149,6 +152,7 @@ public class GameBoard extends AppCompatActivity {
         btnRestart = findViewById(R.id.btnRestart);
 
         txtLevelTitle.setText(getString(R.string.level_title, level.id, level.name));
+        txtHint.setVisibility(View.GONE);
 
         btnBack.setOnClickListener(v -> finish());
         btnUndo.setOnClickListener(v -> undo());
@@ -172,6 +176,24 @@ public class GameBoard extends AppCompatActivity {
         seconds = 0;
         rotations = 0;
         altered = false;
+
+        String reviewState = getIntent().getStringExtra(EXTRA_REVIEW_STATE);
+        if (reviewState != null) {
+            board.restore(reviewState);
+            won = true;
+            seconds = getIntent().getIntExtra(EXTRA_REVIEW_SECONDS, 0);
+            rotations = getIntent().getIntExtra(EXTRA_REVIEW_ROTATIONS, 0);
+            hasTray = false;
+            totalReceivers = countTiles(Tile.END);
+            lastSatisfied = board.countSatisfiedEnds();
+            trayPanel.setVisibility(View.GONE);
+            btnUndo.setVisibility(View.GONE);
+            btnRestart.setVisibility(View.GONE);
+            boardArea.post(this::buildBoard);
+            buildTray();
+            updateHud();
+            return;
+        }
 
         if(!getIntent().getBooleanExtra("admin", false)) {
 
@@ -420,6 +442,7 @@ public class GameBoard extends AppCompatActivity {
             intent.putExtra(ResultsActivity.EXTRA_SECONDS, finalSeconds);
             intent.putExtra(ResultsActivity.EXTRA_ROTATIONS, finalRotations);
             intent.putExtra(ResultsActivity.EXTRA_NEW_BEST, newBest);
+            intent.putExtra(ResultsActivity.EXTRA_BOARD_STATE, board.serialize());
             startActivity(intent);
             finish();
         }, RESULTS_DELAY_MS);

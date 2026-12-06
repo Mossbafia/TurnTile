@@ -8,7 +8,7 @@ import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.recyclerview.widget.GridLayoutManager;
+import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 /**
@@ -36,7 +36,7 @@ public class LevelSelectActivity extends AppCompatActivity {
         txtStarTotal = findViewById(R.id.txtStarTotal);
 
         RecyclerView recycler = findViewById(R.id.recyclerLevels);
-        recycler.setLayoutManager(new GridLayoutManager(this, 3));
+        recycler.setLayoutManager(new LinearLayoutManager(this));
         adapter = new LevelAdapter(LevelRepository.getLevels(), data, (level, unlocked) -> {
             if (!unlocked) {
                 Toast.makeText(this, getString(R.string.level_locked_toast, level.id - 1),
@@ -55,7 +55,7 @@ public class LevelSelectActivity extends AppCompatActivity {
         super.onResume();
         // Coming back from a level: stars, locks and "in progress" may have changed.
         adapter.notifyDataSetChanged();
-        txtStarTotal.setText(getString(R.string.star_total,
+        txtStarTotal.setText(getString(R.string.home_stars_stat,
                 data.getCollectedStars(), LevelRepository.getLevelCount() * 3));
     }
 }

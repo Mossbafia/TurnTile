@@ -6,6 +6,8 @@ import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 
+import androidx.core.content.ContextCompat;
+
 public class TileView extends FrameLayout {
     private final FrameLayout pipeLayer;
     private final ImageView[] arms = new ImageView[4];
@@ -129,14 +131,15 @@ public class TileView extends FrameLayout {
                 centerIcon.setVisibility(VISIBLE);
                 break;
             case Tile.END:
-                // Ring in the wanted colour; the middle fills in once it's powered correctly.
+                // Ring in the wanted colour with a hollow tile-colored center (matching home screen).
+                centerDisc.setImageResource(R.drawable.ic_receiver_fill);
+                centerDisc.setImageTintList(ColorStateList.valueOf(
+                        ContextCompat.getColor(getContext(), R.color.tile_surface_dark)));
+                centerDisc.setVisibility(VISIBLE);
                 centerIcon.setImageResource(R.drawable.ic_receiver_ring);
                 tint(centerIcon, tile.color);
                 centerIcon.setVisibility(VISIBLE);
                 if (satisfied) {
-                    centerDisc.setImageResource(R.drawable.ic_receiver_fill);
-                    tint(centerDisc, tile.color == Color.ANY ? armColorOf(armColors) : tile.color);
-                    centerDisc.setVisibility(VISIBLE);
                     highlight.setImageResource(R.drawable.tile_won);
                     highlight.setVisibility(VISIBLE);
                 }

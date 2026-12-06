@@ -85,14 +85,14 @@ public class Color {
     }
     public static int toArgb(int c) {
         switch (c) {
-            case RED: return 0xFFE53935;
+            case RED: return 0xFFFC4849;
             case BLUE: return 0xFF1E88E5;
-            case YELLOW: return 0xFFFDD835;
+            case YELLOW: return 0xFFFFC32F;
             case PURPLE: return 0xFF8E24AA;
             case CYAN: return 0xFF3DE1FF;
             case GREEN: return 0xFF43A047;
-            case ANY: return 0xFF424242;
-            default: return 0xFF7A7A7A; // unpowered pipe grey
+            case ANY: return 0xFFB0BCCB; // light silver-grey so wildcard receiver stands out from unpowered pipes
+            default: return 0xFF5D6778; // unpowered pipe grey
         }
     }
 

@@ -21,6 +21,7 @@ public class ResultsActivity extends AppCompatActivity {
     public static final String EXTRA_SECONDS = "com.example.turntile.RESULT_SECONDS";
     public static final String EXTRA_ROTATIONS = "com.example.turntile.RESULT_ROTATIONS";
     public static final String EXTRA_NEW_BEST = "com.example.turntile.RESULT_NEW_BEST";
+    public static final String EXTRA_BOARD_STATE = "com.example.turntile.RESULT_BOARD_STATE";
 
     private int levelId;
 
@@ -38,6 +39,7 @@ public class ResultsActivity extends AppCompatActivity {
         int seconds = intent.getIntExtra(EXTRA_SECONDS, 0);
         int rotations = intent.getIntExtra(EXTRA_ROTATIONS, 0);
         boolean newBest = intent.getBooleanExtra(EXTRA_NEW_BEST, false);
+        String boardState = intent.getStringExtra(EXTRA_BOARD_STATE);
 
         Level level = LevelRepository.getLevel(levelId);
         String levelName = level != null ? level.name : "";
@@ -71,6 +73,7 @@ public class ResultsActivity extends AppCompatActivity {
         }
 
         Button btnNext = findViewById(R.id.btnNextLevel);
+        Button btnReview = findViewById(R.id.btnReviewBoard);
         Button btnReplay = findViewById(R.id.btnReplay);
         Button btnShare = findViewById(R.id.btnShare);
         Button btnLevels = findViewById(R.id.btnLevelSelect);
@@ -81,6 +84,18 @@ public class ResultsActivity extends AppCompatActivity {
             btnNext.setText(R.string.all_levels_done);
         }
         btnNext.setOnClickListener(v -> openLevel(levelId + 1));
+        if (boardState != null && !boardState.isEmpty()) {
+            btnReview.setOnClickListener(v -> {
+                Intent review = new Intent(this, GameBoard.class);
+                review.putExtra(GameBoard.EXTRA_LEVEL_ID, levelId);
+                review.putExtra(GameBoard.EXTRA_REVIEW_STATE, boardState);
+                review.putExtra(GameBoard.EXTRA_REVIEW_SECONDS, seconds);
+                review.putExtra(GameBoard.EXTRA_REVIEW_ROTATIONS, rotations);
+                startActivity(review);
+            });
+        } else {
+            btnReview.setVisibility(View.GONE);
+        }
         btnReplay.setOnClickListener(v -> openLevel(levelId));
         btnLevels.setOnClickListener(v -> finish()); // the level list is underneath this screen
         btnShare.setOnClickListener(v -> shareScore(levelName, score, stars, time));

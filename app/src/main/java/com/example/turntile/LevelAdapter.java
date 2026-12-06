@@ -1,5 +1,6 @@
 package com.example.turntile;
 
+import android.graphics.drawable.GradientDrawable;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -7,6 +8,7 @@ import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.ArrayList;
@@ -51,6 +53,7 @@ public class LevelAdapter extends RecyclerView.Adapter<LevelAdapter.LevelViewHol
         holder.txtName.setText(level.name);
         holder.card.setBackgroundResource(unlocked ? R.drawable.level_card : R.drawable.level_card_locked);
         holder.card.setAlpha(unlocked ? 1f : 0.6f);
+        applyDifficultyBadge(holder.badge, level.id, levels.size(), unlocked);
 
         for (int i = 0; i < 3; i++) {
             holder.stars[i].setImageResource(i < stars ? R.drawable.ic_star_filled : R.drawable.ic_star_empty);
@@ -66,8 +69,47 @@ public class LevelAdapter extends RecyclerView.Adapter<LevelAdapter.LevelViewHol
         return levels.size();
     }
 
+    private static void applyDifficultyBadge(View badge, int levelId, int totalLevels, boolean unlocked) {
+        if (!(badge.getBackground() instanceof GradientDrawable)) {
+            return;
+        }
+        GradientDrawable bg = (GradientDrawable) badge.getBackground().mutate();
+        int strokePx = Math.round(1.5f * badge.getResources().getDisplayMetrics().density);
+
+        int fillRes;
+        int strokeRes;
+        if (!unlocked) {
+            fillRes = R.color.badge_locked_fill;
+            strokeRes = R.color.badge_locked_stroke;
+        } else if (levelId <= 2) {
+            // Easy (Levels 1-2): vibrant, readable green
+            fillRes = R.color.badge_easy_fill;
+            strokeRes = R.color.badge_easy_stroke;
+        } else if (levelId == 3) {
+            // Medium (Level 3): yellow shifted closer toward green
+            fillRes = R.color.badge_medium_fill;
+            strokeRes = R.color.badge_medium_stroke;
+        } else if (levelId == 4) {
+            // Hard (Level 4): orange transitioning between yellow and red
+            fillRes = R.color.badge_hard_fill;
+            strokeRes = R.color.badge_hard_stroke;
+        } else {
+            // Hardest (Level 5+): red
+            fillRes = R.color.badge_expert_fill;
+            strokeRes = R.color.badge_expert_stroke;
+        }
+
+        int fillColor = ContextCompat.getColor(badge.getContext(), fillRes);
+        int strokeColor = ContextCompat.getColor(badge.getContext(), strokeRes);
+
+        bg.setColor(fillColor);
+        bg.setStroke(strokePx, strokeColor);
+        badge.setBackground(bg);
+    }
+
     static class LevelViewHolder extends RecyclerView.ViewHolder {
         final View card;
+        final View badge;
         final TextView txtNumber;
         final ImageView imgLocked;
         final TextView txtName;
@@ -77,6 +119,7 @@ public class LevelAdapter extends RecyclerView.Adapter<LevelAdapter.LevelViewHol
         LevelViewHolder(@NonNull View itemView) {
             super(itemView);
             card = itemView.findViewById(R.id.levelCard);
+            badge = itemView.findViewById(R.id.levelBadge);
             txtNumber = itemView.findViewById(R.id.txtLevelNumber);
             imgLocked = itemView.findViewById(R.id.imgLocked);
             txtName = itemView.findViewById(R.id.txtLevelName);

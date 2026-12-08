@@ -326,30 +326,52 @@ public class Board {
     }
 
     //Color mixing tile handler
-    private void mix(Arrival a, Tile t){
+    private void mix(Arrival a, Tile t) {
         int r = a.row;
-        int c= a.col;
+        int c = a.col;
+
+        // Find the two highest-priority colors that have actually arrived on arms
         int first = -1;
         int second = -1;
 
-        for (int dir = 0; dir < 4; dir++){
-            if(t.hasArm(dir) || !arrived[r][c][dir]) continue; //if this is unhandled, and there is an arm, process
-            if (first == -1 || arrivedPriority[r][c][dir] > arrivedPriority[r][c][first]){
+        for (int dir = 0; dir < 4; dir++) {
+            if (!t.hasArm(dir) || !arrived[r][c][dir]) continue;
+
+            if (first == -1 || arrivedPriority[r][c][dir] > arrivedPriority[r][c][first]) {
                 second = first;
                 first = dir;
-            } else if (second == -1 || arrivedPriority[r][c][dir] > arrivedPriority[r][c][second]){
+            } else if (second == -1 || arrivedPriority[r][c][dir] > arrivedPriority[r][c][second]) {
                 second = dir;
             }
         }
-        if (second == -1) return; //Still no second color being inputted
-        int result = Color.mix(arrivedColor[r][c][first], arrivedColor[r][c][second]);
-        int priority = Math.max(Math.max(arrivedColor[r][c][first], arrivedColor[r][c][second]), t.stamp);
-        if (result == channelColor[r][c][0] && priority <= channelPriority[r][c][0]) return;
+
+        // Need at least two different input arms with color
+        if (second == -1) return;
+
+        int colorA = arrivedColor[r][c][first];
+        int colorB = arrivedColor[r][c][second];
+        int result = Color.mix(colorA, colorB);
+
+        // Priority = newest of the two inputs or the tile's own stamp
+        int priority = Math.max(
+                Math.max(arrivedPriority[r][c][first], arrivedPriority[r][c][second]),
+                t.stamp
+        );
+
+        // Redundancy check (same style as the other handlers)
+        if (result == channelColor[r][c][0] && priority <= channelPriority[r][c][0]) {
+            return;
+        }
+
+        // Store the mixed color in the single channel
         channelColor[r][c][0] = result;
         channelPriority[r][c][0] = priority;
-        for (int dir = 0; dir < 4; dir++){
+
+        // Emit the mixed color on every arm that does not yet have an arrival
+        // (these are the "output" arms)
+        for (int dir = 0; dir < 4; dir++) {
             if (!t.hasArm(dir) || arrived[r][c][dir]) continue;
-            send(r,c,dir,result, priority, a.distance);
+            send(r, c, dir, result, priority, a.distance);
         }
     }
 

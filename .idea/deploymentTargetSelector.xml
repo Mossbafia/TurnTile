@@ -27,7 +27,7 @@
       </SelectionState>
       <SelectionState runConfigName="mapbuilder">
         <option name="selectionMode" value="DROPDOWN" />
-        <DropdownSelection timestamp="2026-12-04T08:19:25.367040300Z">
+        <DropdownSelection timestamp="2026-12-07T23:20:48.757331400Z">
           <Target type="DEFAULT_BOOT">
             <handle>
               <DeviceId pluginId="LocalEmulator" identifier="path=C:\Users\mosba\.android\avd\Medium_Phone.avd" />

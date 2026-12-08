@@ -86,28 +86,28 @@ public class GameBoard extends AppCompatActivity {
                     "-", "_",
 
                     // Pipes
-                    "i0", "L0", "T0", "X0",
+                    "I0", "L0", "T0", "X0",
 
                     // Special pipes
                     "B0", "+0", "/0",
 
                     // Sources
-                    "SrD0", "Sri0", "SrL0", "SrT0", "SrX0",
-                    "SgD0", "Sgi0", "SgL0", "SgT0", "SgX0",
-                    "SbD0", "Sbi0", "SbL0", "SbT0", "SbX0",
-                    "SyD0", "Syi0", "SyL0", "SyT0", "SyX0",
-                    "SpD0", "Spi0", "SpL0", "SpT0", "SpX0",
-                    "ScD0", "Sci0", "ScL0", "ScT0", "ScX0",
-                    "S*D0", "S*i0", "S*L0", "S*T0", "S*X0",
+                    "SrD0", "SrI0", "SrL0", "SrT0", "SrX0",
+                    "SgD0", "SgI0", "SgL0", "SgT0", "SgX0",
+                    "SbD0", "SbI0", "SbL0", "SbT0", "SbX0",
+                    "SyD0", "SyI0", "SyL0", "SyT0", "SyX0",
+                    "SpD0", "SpI0", "SpL0", "SpT0", "SpX0",
+                    "ScD0", "ScI0", "ScL0", "ScT0", "ScX0",
+                    "S*D0", "S*I0", "S*L0", "S*T0", "S*X0",
 
                     // Receivers
-                    "ErD0", "Eri0", "ErL0", "ErT0", "ErX0",
-                    "EgD0", "Egi0", "EgL0", "EgT0", "EgX0",
-                    "EbD0", "Ebi0", "EbL0", "EbT0", "EbX0",
-                    "EyD0", "Eyi0", "EyL0", "EyT0", "EyX0",
-                    "EpD0", "Epi0", "EpL0", "EpT0", "EpX0",
-                    "EcD0", "Eci0", "EcL0", "EcT0", "EcX0",
-                    "E*D0", "E*i0", "E*L0", "E*T0", "E*X0"
+                    "ErD0", "ErI0", "ErL0", "ErT0", "ErX0",
+                    "EgD0", "EgI0", "EgL0", "EgT0", "EgX0",
+                    "EbD0", "EbI0", "EbL0", "EbT0", "EbX0",
+                    "EyD0", "EyI0", "EyL0", "EyT0", "EyX0",
+                    "EpD0", "EpI0", "EpL0", "EpT0", "EpX0",
+                    "EcD0", "EcI0", "EcL0", "EcT0", "EcX0",
+                    "E*D0", "E*I0", "E*L0", "E*T0", "E*X0"
             };
 
             level = new Level(0, "TESTMAP",

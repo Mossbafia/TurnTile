@@ -12,6 +12,7 @@ import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.ArrayList;
+import java.util.List;
 
 /**
  * RecyclerView adapter for the level select grid.
@@ -78,18 +79,22 @@ public class LevelAdapter extends RecyclerView.Adapter<LevelAdapter.LevelViewHol
 
         int fillRes;
         int strokeRes;
+        ArrayList<Integer> easylevels = new ArrayList<Integer>(List.of(1,2));
+        ArrayList<Integer> mediumlevels = new ArrayList<Integer>(List.of(3));
+        ArrayList<Integer> hardlevels = new ArrayList<Integer>(List.of(4));
         if (!unlocked) {
             fillRes = R.color.badge_locked_fill;
             strokeRes = R.color.badge_locked_stroke;
-        } else if (levelId <= 2) {
+        }
+        else if (easylevels.contains(levelId)) {
             // Easy (Levels 1-2): vibrant, readable green
             fillRes = R.color.badge_easy_fill;
             strokeRes = R.color.badge_easy_stroke;
-        } else if (levelId == 3) {
+        } else if (mediumlevels.contains(levelId)) {
             // Medium (Level 3): yellow shifted closer toward green
             fillRes = R.color.badge_medium_fill;
             strokeRes = R.color.badge_medium_stroke;
-        } else if (levelId == 4) {
+        } else if (hardlevels.contains(levelId)) {
             // Hard (Level 4): orange transitioning between yellow and red
             fillRes = R.color.badge_hard_fill;
             strokeRes = R.color.badge_hard_stroke;

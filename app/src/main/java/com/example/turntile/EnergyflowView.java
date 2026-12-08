@@ -126,6 +126,8 @@ public class EnergyflowView extends View {
             //how far particles travel from the center
             float distance = Math.min(getWidth(), getHeight()) * 0.40f;
 
+            final int particleCount = 3; //no. of particles moving along each powered arm
+
             //draw particles in each powered direction
             for (int direction = 0; direction < 4; direction++) {
 
@@ -156,22 +158,32 @@ public class EnergyflowView extends View {
                         break;
                 }
 
-                //move the particle from the centre towards the edge
-                float x = centerX + dx * distance * animationProgress;
-                float y = centerY + dy * distance * animationProgress;
-
-                //use the actual electricity colour from the board
+                //get the electricity color
                 int particleColor = Color.toArgb(armColors[direction]);
 
                 //apply the colour to both drawing brushes
                 glowPaint.setColor(particleColor);
                 corePaint.setColor(particleColor);
 
-                //draws a larger translucent circle for the glow effect
-                canvas.drawCircle(x, y, particleRadius * 2.2f, glowPaint);
+                for(int i = 0; i < particleCount; i++){
 
-                //draws a smaller bright circle in the center
-                canvas.drawCircle(x, y, particleRadius, corePaint);
+                    float progress = (animationProgress + (float) i / particleCount) % 1f;
+
+                    //calculate the particle's current position
+                    float x = centerX + dx * distance * progress;
+                    float y = centerY + dy * distance * progress;
+
+                    float pulse = (float) (0.5 + 0.5 * Math.sin( animationProgress * Math.PI * 2 + i * Math.PI / 2)); //calculates value between 0.0 & 1.0 to create wave animation
+                    float radius = particleRadius * (0.85f + 0.25f * pulse);
+
+                    int glowAlpha = 55 + (int) (55 * pulse); //changes outer glow brightness
+                    glowPaint.setAlpha(glowAlpha);
+
+                    canvas.drawCircle(x, y, radius * 2.5f, glowPaint); //draw the outer glow
+                    corePaint.setAlpha(255); //draw the bright inner particle
+
+                    canvas.drawCircle(x, y, radius, corePaint); //draw the inner glow
+                }
             }
         }
 

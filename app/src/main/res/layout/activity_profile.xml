@@ -155,6 +155,19 @@
                 android:layout_weight="1"
                 android:minHeight="16dp" />
 
+            <Button
+                android:id="@+id/btnAchievements"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginBottom="10dp"
+                android:background="@drawable/btn_settings_top"
+                android:text="Achievements"
+                android:textColor="#000000"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:insetTop="0dp"
+                android:insetBottom="0dp" />
+
             <!-- Action Buttons -->
             <Button
                 android:id="@+id/btnChangeName"

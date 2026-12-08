@@ -15,6 +15,7 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 
+import java.util.ArrayList;
 import java.util.Random;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -33,9 +34,6 @@ import java.util.concurrent.Executors;
 public class GameBoard extends AppCompatActivity {
 
     public static final String EXTRA_LEVEL_ID = "com.example.turntile.LEVEL_ID";
-    public static final String EXTRA_REVIEW_STATE = "com.example.turntile.REVIEW_STATE";
-    public static final String EXTRA_REVIEW_SECONDS = "com.example.turntile.REVIEW_SECONDS";
-    public static final String EXTRA_REVIEW_ROTATIONS = "com.example.turntile.REVIEW_ROTATIONS";
     private static final long RESULTS_DELAY_MS = 900;
 
     private GameData data;
@@ -86,28 +84,28 @@ public class GameBoard extends AppCompatActivity {
                     "-", "_",
 
                     // Pipes
-                    "I0", "L0", "T0", "X0",
+                    "i0", "L0", "T0", "X0",
 
                     // Special pipes
                     "B0", "+0", "/0",
 
                     // Sources
-                    "SrD0", "SrI0", "SrL0", "SrT0", "SrX0",
-                    "SgD0", "SgI0", "SgL0", "SgT0", "SgX0",
-                    "SbD0", "SbI0", "SbL0", "SbT0", "SbX0",
-                    "SyD0", "SyI0", "SyL0", "SyT0", "SyX0",
-                    "SpD0", "SpI0", "SpL0", "SpT0", "SpX0",
-                    "ScD0", "ScI0", "ScL0", "ScT0", "ScX0",
-                    "S*D0", "S*I0", "S*L0", "S*T0", "S*X0",
+                    "SrD0", "Sri0", "SrL0", "SrT0", "SrX0",
+                    "SgD0", "Sgi0", "SgL0", "SgT0", "SgX0",
+                    "SbD0", "Sbi0", "SbL0", "SbT0", "SbX0",
+                    "SyD0", "Syi0", "SyL0", "SyT0", "SyX0",
+                    "SpD0", "Spi0", "SpL0", "SpT0", "SpX0",
+                    "ScD0", "Sci0", "ScL0", "ScT0", "ScX0",
+                    "S*D0", "S*i0", "S*L0", "S*T0", "S*X0",
 
                     // Receivers
-                    "ErD0", "ErI0", "ErL0", "ErT0", "ErX0",
-                    "EgD0", "EgI0", "EgL0", "EgT0", "EgX0",
-                    "EbD0", "EbI0", "EbL0", "EbT0", "EbX0",
-                    "EyD0", "EyI0", "EyL0", "EyT0", "EyX0",
-                    "EpD0", "EpI0", "EpL0", "EpT0", "EpX0",
-                    "EcD0", "EcI0", "EcL0", "EcT0", "EcX0",
-                    "E*D0", "E*I0", "E*L0", "E*T0", "E*X0"
+                    "ErD0", "Eri0", "ErL0", "ErT0", "ErX0",
+                    "EgD0", "Egi0", "EgL0", "EgT0", "EgX0",
+                    "EbD0", "Ebi0", "EbL0", "EbT0", "EbX0",
+                    "EyD0", "Eyi0", "EyL0", "EyT0", "EyX0",
+                    "EpD0", "Epi0", "EpL0", "EpT0", "EpX0",
+                    "EcD0", "Eci0", "EcL0", "EcT0", "EcX0",
+                    "E*D0", "E*i0", "E*L0", "E*T0", "E*X0"
             };
 
             level = new Level(0, "TESTMAP",
@@ -152,7 +150,6 @@ public class GameBoard extends AppCompatActivity {
         btnRestart = findViewById(R.id.btnRestart);
 
         txtLevelTitle.setText(getString(R.string.level_title, level.id, level.name));
-        txtHint.setVisibility(View.GONE);
 
         btnBack.setOnClickListener(v -> finish());
         btnUndo.setOnClickListener(v -> undo());
@@ -176,24 +173,6 @@ public class GameBoard extends AppCompatActivity {
         seconds = 0;
         rotations = 0;
         altered = false;
-
-        String reviewState = getIntent().getStringExtra(EXTRA_REVIEW_STATE);
-        if (reviewState != null) {
-            board.restore(reviewState);
-            won = true;
-            seconds = getIntent().getIntExtra(EXTRA_REVIEW_SECONDS, 0);
-            rotations = getIntent().getIntExtra(EXTRA_REVIEW_ROTATIONS, 0);
-            hasTray = false;
-            totalReceivers = countTiles(Tile.END);
-            lastSatisfied = board.countSatisfiedEnds();
-            trayPanel.setVisibility(View.GONE);
-            btnUndo.setVisibility(View.GONE);
-            btnRestart.setVisibility(View.GONE);
-            boardArea.post(this::buildBoard);
-            buildTray();
-            updateHud();
-            return;
-        }
 
         if(!getIntent().getBooleanExtra("admin", false)) {
 
@@ -425,6 +404,15 @@ public class GameBoard extends AppCompatActivity {
         int score = ScoreCalculator.score(rotations, seconds);
         int stars = ScoreCalculator.stars(score, level);
         boolean newBest = data.saveResult(level.id, score, stars);
+
+        //checks whether completing this level unlocked any achievements
+        AchievementManager achievementManager = new AchievementManager(this);
+        ArrayList<String> newlyUnlockedIds = new ArrayList<>();
+
+        for(AchievementManager.Achievement achievement : achievementManager.checkAchievements()){
+            newlyUnlockedIds.add(achievement.id);
+        }
+
         data.addToTotals(sessionSeconds, sessionRotations);
         sessionSeconds = 0;
         sessionRotations = 0;
@@ -442,7 +430,7 @@ public class GameBoard extends AppCompatActivity {
             intent.putExtra(ResultsActivity.EXTRA_SECONDS, finalSeconds);
             intent.putExtra(ResultsActivity.EXTRA_ROTATIONS, finalRotations);
             intent.putExtra(ResultsActivity.EXTRA_NEW_BEST, newBest);
-            intent.putExtra(ResultsActivity.EXTRA_BOARD_STATE, board.serialize());
+            intent.putStringArrayListExtra(ResultsActivity.EXTRA_NEW_ACHIEVEMENTS, newlyUnlockedIds);
             startActivity(intent);
             finish();
         }, RESULTS_DELAY_MS);

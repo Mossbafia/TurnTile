@@ -3,6 +3,7 @@ package com.example.turntile;
 import android.content.Context;
 import android.content.res.ColorStateList;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 
@@ -11,6 +12,7 @@ import androidx.core.content.ContextCompat;
 public class TileView extends FrameLayout {
     private final FrameLayout pipeLayer;
     private final ImageView[] arms = new ImageView[4];
+    private EnergyflowView enerygyFlowView;
     private final ImageView bridgeShadow;
     private final ImageView bridgeTop;
     private final ImageView centerDisc;
@@ -23,6 +25,9 @@ public class TileView extends FrameLayout {
 
         pipeLayer = new FrameLayout(context);
         addView(pipeLayer, fullSize());
+
+        enerygyFlowView = new EnergyflowView(getContext());
+        addView(enerygyFlowView, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
         for (int d = 0; d < 4; d++) {
             arms[d] = makeImage(context, R.drawable.ic_arm);
@@ -90,13 +95,17 @@ public class TileView extends FrameLayout {
         highlight.setVisibility(GONE);
 
         if (tile.type == Tile.WALL) {
+            enerygyFlowView.setPoweredArms(new int[4], new boolean[4]);
             setBackgroundResource(R.drawable.tile_background_blank);
             return;
         }
         if (tile.type == Tile.EMPTYSLOT) {
+            enerygyFlowView.setPoweredArms(new int[4], new boolean[4]);
             setBackgroundResource(R.drawable.tile_hole);
             return;
         }
+
+        enerygyFlowView.setPoweredArms(armColors, tile.arms()); //updates the electricity animations using the current powered arms
         setBackgroundResource(tile.locked ? R.drawable.tile_background_locked : R.drawable.tile_background);
 
         boolean[] armMask = tile.arms();

@@ -51,8 +51,9 @@ public class MainMenuActivity extends AppCompatActivity implements SettingsFragm
         Level l = data.getLastUnplayedLevel();
 
         btnPlay.setOnClickListener(v -> {
+            Level next = data.getLastUnplayedLevel();
             Intent intent = new Intent(this, GameBoard.class);
-            intent.putExtra(GameBoard.EXTRA_LEVEL_ID, l.id);
+            intent.putExtra(GameBoard.EXTRA_LEVEL_ID, next.id);
             startActivity(intent);
         });
 

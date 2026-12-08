@@ -91,7 +91,8 @@ public class SettingsFragment extends Fragment {
                         if (listener != null) listener.onProgressReset();
                     })
                     .create();
-            dialog.setOnShowListener(d -> DialogStyler.styleDestructive(requireContext(), dialog));
+            dialog.create();
+            DialogStyler.styleDestructive(requireContext(), dialog);
             dialog.show();
         });
 

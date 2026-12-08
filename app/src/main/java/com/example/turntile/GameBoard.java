@@ -377,15 +377,18 @@ public class GameBoard extends AppCompatActivity {
 
     private void confirmRestart() {
         if (won) return;
-        new AlertDialog.Builder(this)
+        AlertDialog dialog = new AlertDialog.Builder(this)
                 .setTitle(R.string.restart_title)
                 .setMessage(R.string.restart_message)
                 .setNegativeButton(R.string.cancel, null)
-                .setPositiveButton(R.string.restart, (dialog, which) -> {
+                .setPositiveButton(R.string.restart, (d, which) -> {
                     data.clearLevelState(level.id);
                     startLevel(false);
                 })
-                .show();
+                .create();
+        dialog.create();
+        DialogStyler.styleDestructive(this, dialog);
+        dialog.show();
     }
 
     /** Called after every change to the board. */

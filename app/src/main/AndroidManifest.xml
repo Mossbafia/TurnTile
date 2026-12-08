@@ -28,6 +28,9 @@
             android:name=".ProfileActivity"
             android:exported="false" />
         <activity
+            android:name=".AchievementActivity"
+            android:exported="false" />
+        <activity
             android:name=".gameplayscreen5x5"
             android:exported="true"
             android:windowSoftInputMode="adjustResize" />

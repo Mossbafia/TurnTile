@@ -39,8 +39,8 @@ public class ProfileActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        data = new GameData(this);
         super.onCreate(savedInstanceState);
+        data = new GameData(this);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_profile);
         ScreenInsets.apply(findViewById(R.id.main));
@@ -64,6 +64,7 @@ public class ProfileActivity extends AppCompatActivity {
 
     @Override
     protected void onRestart() {
+        super.onRestart();
         data = new GameData(this);
         String username = data.getPlayerName();
         txtName.setText(username);
@@ -76,7 +77,6 @@ public class ProfileActivity extends AppCompatActivity {
         txtTime.setText(getString(R.string.stat_time, String.format("%02d:%02d:%02d", hours, minutes, seconds)));
         txtRotations.setText(getString(R.string.stat_rotations, data.getTotalRotations()));
         txtTotalScore.setText(getString(R.string.stat_total_score, data.getTotalScore()));
-        super.onRestart();
     }
 
     private void showProfile() {

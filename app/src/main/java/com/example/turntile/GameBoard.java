@@ -15,6 +15,7 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 
+import java.util.ArrayList;
 import java.util.Random;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -425,6 +426,15 @@ public class GameBoard extends AppCompatActivity {
         int score = ScoreCalculator.score(rotations, seconds);
         int stars = ScoreCalculator.stars(score, level);
         boolean newBest = data.saveResult(level.id, score, stars);
+
+        //checks whether completing this level unlocked any achievements
+        AchievementManager achievementManager = new AchievementManager(this);
+        ArrayList<String> newlyUnlockedIds = new ArrayList<>();
+
+        for(AchievementManager.Achievement achievement : achievementManager.checkAchievements()){
+            newlyUnlockedIds.add(achievement.id);
+        }
+
         data.addToTotals(sessionSeconds, sessionRotations);
         sessionSeconds = 0;
         sessionRotations = 0;
@@ -443,6 +453,7 @@ public class GameBoard extends AppCompatActivity {
             intent.putExtra(ResultsActivity.EXTRA_ROTATIONS, finalRotations);
             intent.putExtra(ResultsActivity.EXTRA_NEW_BEST, newBest);
             intent.putExtra(ResultsActivity.EXTRA_BOARD_STATE, board.serialize());
+            intent.putStringArrayListExtra(ResultsActivity.EXTRA_NEW_ACHIEVEMENTS, newlyUnlockedIds);
             startActivity(intent);
             finish();
         }, RESULTS_DELAY_MS);

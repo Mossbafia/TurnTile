@@ -6,6 +6,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.text.InputFilter;
 import android.text.InputType;
+import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.FrameLayout;
@@ -42,14 +43,15 @@ public class ProfileActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        data = new GameData(this);
         super.onCreate(savedInstanceState);
+        data = new GameData(this);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_profile);
         ScreenInsets.apply(findViewById(R.id.main));
 
         ImageButton btnBack = findViewById(R.id.btnBack);
         Button btnChangeName = findViewById(R.id.btnChangeName);
+        Button btnAchievements = findViewById(R.id.btnAchievements);
         Button btnClear = findViewById(R.id.btnClearProfile);
         txtName = findViewById(R.id.txtProfileName);
         txtLevels = findViewById(R.id.txtStatLevels);
@@ -62,6 +64,13 @@ public class ProfileActivity extends AppCompatActivity {
         btnBack.setOnClickListener(v -> finish());
         btnChangeName.setOnClickListener(v -> showChangeNameDialog());
         btnClear.setOnClickListener(v -> showClearProfileDialog());
+        btnAchievements.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(ProfileActivity.this, AchievementActivity.class);
+                startActivity(intent);
+            }
+        });
 
         showProfile();
     }

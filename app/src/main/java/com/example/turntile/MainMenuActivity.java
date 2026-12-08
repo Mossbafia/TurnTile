@@ -29,8 +29,8 @@ public class MainMenuActivity extends AppCompatActivity implements SettingsFragm
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        data = new GameData(this);
         super.onCreate(savedInstanceState);
+        data = new GameData(this);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main_menu);
         ScreenInsets.apply(findViewById(R.id.svMainContent));

@@ -63,7 +63,6 @@
                 android:contentDescription="@null"
                 android:src="@drawable/ic_star_empty" />
         </LinearLayout>
-
         <TextView
             android:id="@+id/txtResultScore"
             android:layout_width="wrap_content"
@@ -93,6 +92,20 @@
             android:textColor="@color/text_slate"
             android:textSize="15sp"
             tools:text="Time 0:07 • 1 turns\nBest score: 983" />
+
+        <TextView
+            android:id="@+id/txtNewAchievements"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:background="@drawable/bg_settings_card"
+            android:gravity="center"
+            android:padding="16dp"
+            android:textColor="@color/play_gold"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:visibility="gone"
+            tools:text=" Achievement Unlocked!\nFirst Connection" />
 
         <Button
             android:id="@+id/btnNextLevel"
@@ -164,6 +177,5 @@
             android:textSize="16sp"
             android:textStyle="bold"
             app:backgroundTint="@null" />
-
     </LinearLayout>
 </ScrollView>

@@ -13,6 +13,8 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import java.util.ArrayList;
+
 public class ResultsActivity extends AppCompatActivity {
 
     public static final String EXTRA_LEVEL_ID = "com.example.turntile.RESULT_LEVEL_ID";
@@ -22,6 +24,7 @@ public class ResultsActivity extends AppCompatActivity {
     public static final String EXTRA_ROTATIONS = "com.example.turntile.RESULT_ROTATIONS";
     public static final String EXTRA_NEW_BEST = "com.example.turntile.RESULT_NEW_BEST";
     public static final String EXTRA_BOARD_STATE = "com.example.turntile.RESULT_BOARD_STATE";
+    public static final String EXTRA_NEW_ACHIEVEMENTS = "EXTRA_NEW_ACHIEVEMENTS";
 
     private int levelId;
 
@@ -40,6 +43,11 @@ public class ResultsActivity extends AppCompatActivity {
         int rotations = intent.getIntExtra(EXTRA_ROTATIONS, 0);
         boolean newBest = intent.getBooleanExtra(EXTRA_NEW_BEST, false);
         String boardState = intent.getStringExtra(EXTRA_BOARD_STATE);
+        ArrayList<String> newlyUnlockedIds = intent.getStringArrayListExtra(EXTRA_NEW_ACHIEVEMENTS);
+
+        if (newlyUnlockedIds == null) {
+            newlyUnlockedIds = new ArrayList<>();
+        }
 
         Level level = LevelRepository.getLevel(levelId);
         String levelName = level != null ? level.name : "";
@@ -49,6 +57,7 @@ public class ResultsActivity extends AppCompatActivity {
         TextView txtScore = findViewById(R.id.txtResultScore);
         TextView txtNewBest = findViewById(R.id.txtNewBest);
         TextView txtDetails = findViewById(R.id.txtResultDetails);
+        TextView txtNewAchievements = findViewById(R.id.txtNewAchievements);
         ImageView[] starViews = {
                 findViewById(R.id.resultStar1),
                 findViewById(R.id.resultStar2),
@@ -60,6 +69,29 @@ public class ResultsActivity extends AppCompatActivity {
         txtNewBest.setVisibility(newBest ? View.VISIBLE : View.GONE);
         String time = ScoreCalculator.formatTime(seconds);
         txtDetails.setText(getString(R.string.result_details, time, rotations, data.getBestScore(levelId)));
+
+        // display achievements unlocked during this level
+        if (!newlyUnlockedIds.isEmpty()) {
+
+            AchievementManager achievementManager = new AchievementManager(this);
+
+            StringBuilder message = new StringBuilder();
+            message.append("Achievement Unlocked!\n\n");
+
+            for (AchievementManager.Achievement achievement :
+                    achievementManager.getAllAchievement()) {
+
+                if (newlyUnlockedIds.contains(achievement.id)) {
+                    message.append(achievement.title).append("\n").append(achievement.description).append("\n\n");
+                }
+            }
+
+            txtNewAchievements.setText(message.toString().trim());
+            txtNewAchievements.setVisibility(View.VISIBLE);
+
+        } else {
+            txtNewAchievements.setVisibility(View.GONE);
+        }
 
         // Stars pop in one after another.
         for (int i = 0; i < 3; i++) {

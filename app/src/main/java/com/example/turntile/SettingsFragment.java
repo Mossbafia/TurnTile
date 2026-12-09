@@ -15,10 +15,7 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.widget.SwitchCompat;
 import androidx.fragment.app.Fragment;
 
-/**
- * Settings pop-up, added on top of the main menu as a dynamic fragment.
- * Settings are saved in SharedPreferences as soon as they change.
- */
+//The settings pop-up on the main menu
 public class SettingsFragment extends Fragment {
 
     public static final String ACCOUNT_FILE = "turntile_account";
@@ -26,7 +23,7 @@ public class SettingsFragment extends Fragment {
     public static final String KEY_SOUND_ENABLED = "sound_enabled";
     public static final String KEY_SHOW_HINTS = "show_hints";
 
-    /** The main menu implements this so the fragment can tell it what happened. */
+    //Main menu function linking
     public interface Listener {
         void onSettingsClosed();
 
@@ -73,6 +70,7 @@ public class SettingsFragment extends Fragment {
         Button btnClose = view.findViewById(R.id.btnCloseSettings);
 
         switchSound.setChecked(account.getBoolean(KEY_SOUND_ENABLED, true));
+        //music setting used to be for level hints, which were removed... lazy duct tape implementation
         switchHints.setChecked(account.getBoolean(KEY_SHOW_HINTS, true));
 
         switchSound.setOnCheckedChangeListener((button, checked) ->
@@ -97,6 +95,17 @@ public class SettingsFragment extends Fragment {
 
         btnClose.setOnClickListener(v -> {
             if (listener != null) listener.onSettingsClosed();
+        });
+
+        switchHints.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                if (!switchHints.isChecked()) {
+                    SoundPlayer.muteMusic();
+                }else{
+                    SoundPlayer.unmuteMusic(getContext());
+                }
+            }
         });
     }
 }

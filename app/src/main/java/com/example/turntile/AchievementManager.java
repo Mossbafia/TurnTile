@@ -54,13 +54,13 @@ public class AchievementManager {
             //complete your first level
             unlockIfEligible(FIRST_CONNECTION, "First Connecction", "Complete your first level", completedLevels, 1, newlyUnlocked);
 
-            unlockIfEligible(POWER_TECHNICIAN, "Power Technician", "Complete 4 levels", completedLevels, 4, newlyUnlocked);
+            unlockIfEligible(POWER_TECHNICIAN, "Power Technician", "Complete 4 levels", completedLevels, 10, newlyUnlocked);
 
-            unlockIfEligible(MASTER_ELECTRICIAN, "Master Electrician", "Complete 10 levels", completedLevels, 10, newlyUnlocked);
+            unlockIfEligible(MASTER_ELECTRICIAN, "Master Electrician", "Complete 10 levels", completedLevels, 20, newlyUnlocked);
 
             unlockIfEligible(PERFECT_CIRCUIT, "Perfect Circuit", "Earn 3 stars on a level", perfectLevels, 1, newlyUnlocked);
 
-            unlockIfEligible(PERFECTIONIST, "Perfectionist", "Earn 3 stars on 4 levels", perfectLevels, 4, newlyUnlocked);
+            unlockIfEligible(PERFECTIONIST, "Perfectionist", "Earn 3 stars on all levels", perfectLevels, LevelRepository.getLevelCount(), newlyUnlocked);
 
             unlockIfEligible(PUZZLE_VETERAN, "Puzzle Veteran", "Complete every available level", completedLevels, LevelRepository.getLevelCount(), newlyUnlocked);
 
@@ -104,10 +104,10 @@ public class AchievementManager {
             int perfectLevels = countPerfectLevels();
 
             addAchievement(achievements, FIRST_CONNECTION, "First Connection", "Complete your first level", completedLevels, 1);
-            addAchievement(achievements, POWER_TECHNICIAN, "Power Technician", "Completed 4 levels", completedLevels, 4);
-            addAchievement(achievements, MASTER_ELECTRICIAN, "Master Electrician", "Complete 10 levels", completedLevels, 10);
+            addAchievement(achievements, POWER_TECHNICIAN, "Power Technician", "Completed 10 levels", completedLevels, 10);
+            addAchievement(achievements, MASTER_ELECTRICIAN, "Master Electrician", "Complete 20 levels", completedLevels, 20);
             addAchievement(achievements, PERFECT_CIRCUIT, "Perfect Circuit", "Earn 3 star on a level", perfectLevels, 1);
-            addAchievement(achievements, PERFECTIONIST, "Perfectionist", "Earn 3 stars on 4 levels", perfectLevels, 4);
+            addAchievement(achievements, PERFECTIONIST, "Perfectionist", "Earn 3 stars on every available level", perfectLevels, LevelRepository.getLevelCount());
             addAchievement(achievements, PUZZLE_VETERAN, "Puzzle Veteran", "Complete every available level", completedLevels, LevelRepository.getLevelCount());
 
             return achievements;

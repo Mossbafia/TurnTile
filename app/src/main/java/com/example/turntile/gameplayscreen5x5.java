@@ -16,6 +16,7 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+//THIS IS OLD AND WAS USED FOR ORIGINAL TESTING, HAD WEIRD PIXEL LOGIC EW
 public class gameplayscreen5x5 extends AppCompatActivity {
 
     @Override

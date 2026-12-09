@@ -2,16 +2,21 @@ package com.example.turntile;
 
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
 import android.os.Build;
 import android.os.Bundle;
 import android.text.InputFilter;
 import android.text.InputType;
+import android.view.Gravity;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.ImageButton;
 import android.widget.LinearLayout;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -21,12 +26,10 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 
 import java.time.Duration;
+import java.util.List;
 
-/**
- * Profile screen.
- * Shows the player's centered name, general stats, top 3 best levels,
- * and actions to change name or clear the profile.
- */
+
+//the profile screen... just a lot of view updating really......
 public class ProfileActivity extends AppCompatActivity {
 
     GameData data;
@@ -36,7 +39,10 @@ public class ProfileActivity extends AppCompatActivity {
     private TextView txtTime;
     private TextView txtRotations;
     private TextView txtTotalScore;
-    private LinearLayout levelBestList;
+
+    private LinearLayout achievementList;
+
+    AchievementManager AM;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -48,7 +54,6 @@ public class ProfileActivity extends AppCompatActivity {
 
         ImageButton btnBack = findViewById(R.id.btnBack);
         Button btnChangeName = findViewById(R.id.btnChangeName);
-        Button btnAchievements = findViewById(R.id.btnAchievements);
         Button btnClear = findViewById(R.id.btnClearProfile);
         txtName = findViewById(R.id.txtProfileName);
         txtLevels = findViewById(R.id.txtStatLevels);
@@ -60,13 +65,10 @@ public class ProfileActivity extends AppCompatActivity {
         btnBack.setOnClickListener(v -> finish());
         btnChangeName.setOnClickListener(v -> showChangeNameDialog());
         btnClear.setOnClickListener(v -> showClearProfileDialog());
-        btnAchievements.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent intent = new Intent(ProfileActivity.this, AchievementActivity.class);
-                startActivity(intent);
-            }
-        });
+        achievementList = findViewById(R.id.achivementlist);
+
+        AM = new AchievementManager(this);
+
 
         showProfile();
     }
@@ -86,6 +88,128 @@ public class ProfileActivity extends AppCompatActivity {
         txtTime.setText(getString(R.string.stat_time, String.format("%02d:%02d:%02d", hours, minutes, seconds)));
         txtRotations.setText(getString(R.string.stat_rotations, data.getTotalRotations()));
         txtTotalScore.setText(getString(R.string.stat_total_score, data.getTotalScore()));
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (achievementList != null) {
+            displayAchievements();
+        }
+    }
+
+    private void displayAchievements() {
+        List<AchievementManager.Achievement> achievements = AM.getAllAchievement();
+
+        int unlockedCount = 0;
+
+        for (AchievementManager.Achievement achievement : achievements) {
+
+            if (achievement.unlocked) {
+                unlockedCount++;
+            }
+        }
+
+        //updates the achievement summary
+        TextView tas = findViewById(R.id.txtAchievementSummary2);
+        tas.setText(unlockedCount + " / " + achievements.size() + " Achievements Unlocked");
+
+        //remove existing cards before rebuilding the list
+        achievementList.removeAllViews();
+
+        for (AchievementManager.Achievement achievement : achievements) {
+            addAchievementCard(achievement);
+        }
+    }
+
+    private void addAchievementCard(AchievementManager.Achievement achievement) {
+
+        LinearLayout card = new LinearLayout(this);
+        card.setOrientation(LinearLayout.HORIZONTAL);
+        card.setGravity(Gravity.CENTER_VERTICAL);
+        card.setPadding(18, 22, 18, 22);
+        card.setMinimumHeight(105);
+
+        //card background
+        GradientDrawable background = new GradientDrawable();
+        background.setColor(android.graphics.Color.rgb(29, 39, 58));
+        background.setCornerRadius(20f);
+        background.setStroke(2, achievement.unlocked ? android.graphics.Color.rgb(246, 190, 65) : android.graphics.Color.rgb(65, 76, 95));
+
+        card.setBackground(background);
+
+        LinearLayout.LayoutParams cardParams = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        cardParams.bottomMargin = 16;
+        achievementList.addView(card, cardParams);
+
+        //achievement icon
+        TextView icon = new TextView(this);
+        icon.setText(achievement.unlocked ? "🏆" : "🔒");
+        icon.setTextSize(32);
+
+        LinearLayout.LayoutParams iconParams = new LinearLayout.LayoutParams(64, LinearLayout.LayoutParams.WRAP_CONTENT);
+
+        iconParams.rightMargin = 14;
+        iconParams.gravity = Gravity.CENTER_VERTICAL;
+
+        icon.setGravity(Gravity.CENTER);
+        icon.setTextSize(30);
+
+        card.addView(icon, iconParams);
+
+        //details container
+        LinearLayout details = new LinearLayout(this);
+        details.setOrientation(LinearLayout.VERTICAL);
+
+        LinearLayout.LayoutParams detailsParams = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
+
+        detailsParams.leftMargin = 4;
+        card.addView(details, detailsParams);
+
+        //achievement title
+        TextView title = new TextView(this);
+        title.setText(achievement.title);
+        title.setTextColor(android.graphics.Color.WHITE);
+        title.setTextSize(18);
+        title.setTypeface(null, Typeface.BOLD);
+
+        details.addView(title);
+
+        //achievement description
+        TextView description = new TextView(this);
+        description.setText(achievement.description);
+        description.setTextColor(android.graphics.Color.LTGRAY);
+        description.setTextSize(14);
+
+        LinearLayout.LayoutParams descriptionParams = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+
+        descriptionParams.topMargin = 5;
+        details.addView(description, descriptionParams);
+
+        //achievement progress
+        TextView progressText = new TextView(this);
+        progressText.setText(achievement.progress + " / " + achievement.target);
+        progressText.setTextColor(android.graphics.Color.rgb(246, 190, 65));
+        progressText.setTextSize(13);
+
+        LinearLayout.LayoutParams progressTextParams = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+
+        progressTextParams.topMargin = 9;
+        details.addView(progressText, progressTextParams);
+
+        //progress bar
+        ProgressBar progressBar = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
+
+        progressBar.setMax(achievement.target);
+        progressBar.setProgress(achievement.progress);
+        progressBar.setProgressTintList(android.content.res.ColorStateList.valueOf(android.graphics.Color.rgb(255, 193, 7)));
+
+        progressBar.setProgressBackgroundTintList(android.content.res.ColorStateList.valueOf(android.graphics.Color.rgb(75, 85, 100)));
+
+        LinearLayout.LayoutParams progressParams = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 10);
+
+        progressParams.topMargin = 6;
+        details.addView(progressBar, progressParams);
     }
 
     private void showProfile() {

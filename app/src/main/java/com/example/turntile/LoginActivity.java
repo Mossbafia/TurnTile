@@ -13,11 +13,7 @@ import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 
-/**
- * Login screen.
- * Saves the player's username, rotates the center tile to connect the yellow circuit,
- * and transitions to MainMenuActivity.
- */
+//The screen that prompts you for your name on initial startup or full profile reset
 public class LoginActivity extends AppCompatActivity {
 
     GameData data;

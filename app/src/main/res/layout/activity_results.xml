@@ -23,7 +23,9 @@
             android:textStyle="bold"
             android:visibility="gone"
             tools:text=" Achievement Unlocked!\nFirst Connection" />
-        <Button android:id="@+id/btnNextLevel" style="@style/TurnTile.MenuButton" android:layout_marginTop="32dp" android:text="@string/next_level"/>
+        <Button
+            android:id="@+id/btnReviewBoard" style="@style/TurnTile.MenuButton" android:layout_marginTop="27dp" android:text="Review Board"/>
+        <Button android:id="@+id/btnNextLevel" style="@style/TurnTile.MenuButton" android:layout_marginTop="5dp" android:text="@string/next_level"/>
         <Button android:id="@+id/btnReplay" style="@style/TurnTile.SecondaryButton" android:layout_width="match_parent" android:layout_height="56dp" android:layout_marginTop="12dp" android:text="@string/replay"/>
         <Button android:id="@+id/btnShare" style="@style/TurnTile.SecondaryButton" android:layout_width="match_parent" android:layout_height="56dp" android:layout_marginTop="12dp" android:text="@string/share_score"/>
         <Button android:id="@+id/btnLevelSelect" style="@style/TurnTile.SecondaryButton" android:layout_width="match_parent" android:layout_height="56dp" android:layout_marginTop="12dp" android:text="@string/back_to_levels"/>

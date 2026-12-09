@@ -1,6 +1,8 @@
 package com.example.turntile;
 
+import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ProgressBar;
@@ -10,10 +12,7 @@ import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.FragmentManager;
 
-/**
- * Main menu screen.
- * Displays the TurnTile home layout and hosts the Settings fragment overlay.
- */
+//The main menu :D
 public class MainMenuActivity extends AppCompatActivity implements SettingsFragment.Listener {
 
     private static final String SETTINGS_TAG = "settings";
@@ -25,12 +24,22 @@ public class MainMenuActivity extends AppCompatActivity implements SettingsFragm
     private View btnPlay;
     private View flSettingsContainer;
 
+    private Level l;
+
     GameData data;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        //If music is remembered to be off on startup... dont play it! otherwise do
+        SharedPreferences account = this.getSharedPreferences(
+                SettingsFragment.ACCOUNT_FILE, Context.MODE_PRIVATE);
+        if(account.getBoolean(SettingsFragment.KEY_SHOW_HINTS, true)){
+            SoundPlayer.startMusic(this);
+        }
         super.onCreate(savedInstanceState);
-        data = new GameData(this);
+
+        data = new GameData(this); //data needs to be fetched a lot to make sure the continue button is correct (and the star and level complete count)
+
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main_menu);
         ScreenInsets.apply(findViewById(R.id.svMainContent));
@@ -48,8 +57,8 @@ public class MainMenuActivity extends AppCompatActivity implements SettingsFragm
 
         btnSettings.setOnClickListener(v -> openSettings());
 
-        Level l = data.getLastUnplayedLevel();
-
+        //find what level is next for user to play so it can be loaded when hitting play
+        l = data.getLastUnplayedLevel();
         btnPlay.setOnClickListener(v -> {
             Intent intent = new Intent(this, GameBoard.class);
             intent.putExtra(GameBoard.EXTRA_LEVEL_ID, l.id);
@@ -80,11 +89,12 @@ public class MainMenuActivity extends AppCompatActivity implements SettingsFragm
         pbLevels.setProgress(data.getCollectedStars());
     }
 
+    //When repoening the activity from any other, make sure the text is right
     @Override
     protected void onRestart() {
         super.onRestart();
         data = new GameData(this);
-        Level l = data.getLastUnplayedLevel();
+        l = data.getLastUnplayedLevel();
         tvPlaySubtitle.setText(getString(R.string.home_play_subtitle, l.id, l.name));
         tvLevelsStat.setText(getString(R.string.home_levels_stat, data.getLevelsCompleted(), LevelRepository.getLevelCount()));
         tvStarsStat.setText(getString(R.string.home_stars_stat, data.getCollectedStars(), LevelRepository.getLevelCount() * 3));
@@ -118,9 +128,11 @@ public class MainMenuActivity extends AppCompatActivity implements SettingsFragm
         closeSettings();
     }
 
+    //updating text again when progress is reset
     @Override
     public void onProgressReset() {
-        Level l = data.getLastUnplayedLevel();
+        data = new GameData(this);
+        l = data.getLastUnplayedLevel();
         tvPlaySubtitle.setText(getString(R.string.home_play_subtitle, l.id, l.name));
         tvLevelsStat.setText(getString(R.string.home_levels_stat, data.getLevelsCompleted(), LevelRepository.getLevelCount()));
         tvStarsStat.setText(getString(R.string.home_stars_stat, data.getCollectedStars(), LevelRepository.getLevelCount() * 3));

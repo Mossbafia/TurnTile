@@ -1,18 +1,8 @@
 package com.example.turntile;
 
-/**
- * Tile String Building Blocks
- * _ = wall
- * | = pipe (etc... using the chars from the tile class
- * x0 = number following char is rotation
- * B = bridge
- * + = mixer
- * / = splitter
- * Sx = source, x would be shorthand of what color it provides
- * ExX = end, x = wanted color (* = any) X = shape (like pipes)
- * ! = locked
- */
 
+//The level class :)
+    //stores the level id (number), name, string (the level formatted in text), the tray tiles, and the scores needed for each star
 public class Level {
     public final int id;
     public final String name;
@@ -32,5 +22,5 @@ public class Level {
         return rows.length;
     }
 
-    public int getColumnCount() {return rows[0].trim().split("\\s+").length;}
+    public int getColumnCount() {return rows[0].trim().split("\\s+").length;} //extra split logic so levels can be rectangular instead of just square
 }

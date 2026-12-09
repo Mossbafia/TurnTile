@@ -1,7 +1,7 @@
 package com.example.turntile;
 
 public class Tile {
-    //Tile Classes
+    //Tile Class
     public static final int WALL = 0; //wall
     public static final int EMPTYSLOT = 1; //used for draggable tile locations
     public static final int PIPE = 2; //normal pipes

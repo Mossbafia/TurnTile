@@ -1,5 +1,5 @@
 package com.example.turntile;
-
+//Mostly a remnant of old score calculation, before the star count varied per level, still useful though
 public class ScoreCalculator {
     public static final int START_SCORE = 1000;
     public static final int POINTS_PER_ROTATION = 15;
@@ -22,7 +22,7 @@ public class ScoreCalculator {
         return 0;
     }
 
-    /** e.g. 75 seconds becomes "1:15" */
+    //format time from seconds to minutes:seconds
     public static String formatTime(int totalSeconds) {
         int minutes = totalSeconds / 60;
         int seconds = totalSeconds % 60;

@@ -6,10 +6,7 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-/**
- * Adds status-bar and navigation-bar padding when edge-to-edge is enabled
- * so content is not hidden behind system bars.
- */
+//Padding used everywhere
 public final class ScreenInsets {
 
     private ScreenInsets() {

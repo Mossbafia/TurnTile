@@ -20,20 +20,14 @@ import java.util.Random;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-/**
- * Screen 4 - The puzzle.
- *
- * Receives the level id as an intent extra, builds the board, and handles:
- *  - tapping a tile to rotate it (costs points)
- *  - picking a tray piece and tapping an empty slot to place it; long-press to take it back
- *  - undo (free, but doesn't give points back) and restart
- *  - a one-second timer on a background thread (ExecutorService + Thread.sleep + runOnUiThread)
- *  - saving an unfinished level when leaving, and resuming it next time
- *  - opening ResultsActivity with the score when every receiver is powered
- */
+    //Where the actual Puzzling happens
+    //Handles rotation, tile drag&drop, undoing, saving progress, checking for wins, and showing the result screen
 public class GameBoard extends AppCompatActivity {
 
     public static final String EXTRA_LEVEL_ID = "com.example.turntile.LEVEL_ID";
+    public static final String EXTRA_REVIEW_STATE = "com.example.turntile.REVIEW_STATE";
+    public static final String EXTRA_REVIEW_SECONDS = "com.example.turntile.REVIEW_SECONDS";
+    public static final String EXTRA_REVIEW_ROTATIONS = "com.example.turntile.REVIEW_ROTATIONS";
     private static final long RESULTS_DELAY_MS = 900;
 
     private GameData data;
@@ -77,6 +71,7 @@ public class GameBoard extends AppCompatActivity {
         setContentView(R.layout.activity_game_board);
         ScreenInsets.apply(findViewById(R.id.main));
 
+        //Made shortly so I had access to a "map builder" type thing
         if(getIntent().getBooleanExtra("admin", false)){
             System.out.println("ADMIN!");
             String[] allTiles = {
@@ -84,28 +79,28 @@ public class GameBoard extends AppCompatActivity {
                     "-", "_",
 
                     // Pipes
-                    "i0", "L0", "T0", "X0",
+                    "I0", "L0", "T0", "X0",
 
                     // Special pipes
                     "B0", "+0", "/0",
 
                     // Sources
-                    "SrD0", "Sri0", "SrL0", "SrT0", "SrX0",
-                    "SgD0", "Sgi0", "SgL0", "SgT0", "SgX0",
-                    "SbD0", "Sbi0", "SbL0", "SbT0", "SbX0",
-                    "SyD0", "Syi0", "SyL0", "SyT0", "SyX0",
-                    "SpD0", "Spi0", "SpL0", "SpT0", "SpX0",
-                    "ScD0", "Sci0", "ScL0", "ScT0", "ScX0",
-                    "S*D0", "S*i0", "S*L0", "S*T0", "S*X0",
+                    "SrD0", "SrI0", "SrL0", "SrT0", "SrX0",
+                    "SgD0", "SgI0", "SgL0", "SgT0", "SgX0",
+                    "SbD0", "SbI0", "SbL0", "SbT0", "SbX0",
+                    "SyD0", "SyI0", "SyL0", "SyT0", "SyX0",
+                    "SpD0", "SpI0", "SpL0", "SpT0", "SpX0",
+                    "ScD0", "ScI0", "ScL0", "ScT0", "ScX0",
+                    "S*D0", "S*I0", "S*L0", "S*T0", "S*X0",
 
                     // Receivers
-                    "ErD0", "Eri0", "ErL0", "ErT0", "ErX0",
-                    "EgD0", "Egi0", "EgL0", "EgT0", "EgX0",
-                    "EbD0", "Ebi0", "EbL0", "EbT0", "EbX0",
-                    "EyD0", "Eyi0", "EyL0", "EyT0", "EyX0",
-                    "EpD0", "Epi0", "EpL0", "EpT0", "EpX0",
-                    "EcD0", "Eci0", "EcL0", "EcT0", "EcX0",
-                    "E*D0", "E*i0", "E*L0", "E*T0", "E*X0"
+                    "ErD0", "ErI0", "ErL0", "ErT0", "ErX0",
+                    "EgD0", "EgI0", "EgL0", "EgT0", "EgX0",
+                    "EbD0", "EbI0", "EbL0", "EbT0", "EbX0",
+                    "EyD0", "EyI0", "EyL0", "EyT0", "EyX0",
+                    "EpD0", "EpI0", "EpL0", "EpT0", "EpX0",
+                    "EcD0", "EcI0", "EcL0", "EcT0", "EcX0",
+                    "E*D0", "E*I0", "E*L0", "E*T0", "E*X0"
             };
 
             level = new Level(0, "TESTMAP",
@@ -137,7 +132,6 @@ public class GameBoard extends AppCompatActivity {
     private void findViews() {
         ImageButton btnBack = findViewById(R.id.btnBack);
         TextView txtLevelTitle = findViewById(R.id.txtLevelTitle);
-        TextView txtHint = findViewById(R.id.txtHint);
         boardArea = findViewById(R.id.boardArea);
         boardGrid = findViewById(R.id.boardGrid);
         trayPanel = findViewById(R.id.trayPanel);
@@ -162,7 +156,7 @@ public class GameBoard extends AppCompatActivity {
         btnRestart.setOnClickListener(v -> confirmRestart());
     }
 
-    /** Sets up the board. When allowResume is true, a saved unfinished attempt is loaded. */
+    //Instantiate the board, allowResume loads old progress
     private void startLevel(boolean allowResume) {
         board = new Board(level);
         if(getIntent().getBooleanExtra("admin", false)){
@@ -174,6 +168,26 @@ public class GameBoard extends AppCompatActivity {
         rotations = 0;
         altered = false;
 
+        //Extra information for reviewing the board post-completion
+        String reviewState = getIntent().getStringExtra(EXTRA_REVIEW_STATE);
+        if (reviewState != null) {
+            board.restore(reviewState);
+            won = true;
+            seconds = getIntent().getIntExtra(EXTRA_REVIEW_SECONDS, 0);
+            rotations = getIntent().getIntExtra(EXTRA_REVIEW_ROTATIONS, 0);
+            hasTray = false;
+            totalReceivers = countTiles(Tile.END);
+            lastSatisfied = board.countSatisfiedEnds();
+            trayPanel.setVisibility(View.GONE);
+            btnUndo.setVisibility(View.GONE);
+            btnRestart.setVisibility(View.GONE);
+            boardArea.post(this::buildBoard);
+            buildTray();
+            updateHud();
+            return;
+        }
+
+        //extra admin jank so it doesn't crash when opening the special map
         if(!getIntent().getBooleanExtra("admin", false)) {
 
             boolean resumed = false;
@@ -196,7 +210,7 @@ public class GameBoard extends AppCompatActivity {
         btnUndo.setEnabled(true);
         btnRestart.setEnabled(true);
 
-        // The board area only has a size after layout, so build the tiles then.
+        //The board area only has a size after layout, so build the tiles then.
         boardArea.post(this::buildBoard);
         buildTray();
         updateHud();
@@ -212,10 +226,8 @@ public class GameBoard extends AppCompatActivity {
         return n;
     }
 
-    // ------------------------------------------------------------------
-    // Building the board and tray
-    // ------------------------------------------------------------------
 
+    //building the board and tray
     private void buildBoard() {
         if (boardArea.getWidth() <= 0 || boardArea.getHeight() <= 0) {
             return; // not measured yet; the layout listener will call this again
@@ -278,16 +290,14 @@ public class GameBoard extends AppCompatActivity {
         txtTrayLabel.setText(board.getTray().isEmpty() ? R.string.tray_empty : R.string.tray_label);
     }
 
-    // ------------------------------------------------------------------
-    // Player input
-    // ------------------------------------------------------------------
-
+    //player input section
     private void onTrayPieceTapped(int index) {
         if (won) return;
         selectedTray = (selectedTray == index) ? -1 : index;
         buildTray();
     }
 
+    //Tile tapping can either be rotation, placing, clicking a locked tile, or accidentally clicking an empty spot with no tile selected
     private void onTileTapped(int r, int c) {
         updateHud();
         if (won) return;
@@ -326,7 +336,7 @@ public class GameBoard extends AppCompatActivity {
         }
     }
 
-    /** Long-press a piece that came from the tray to put it back. */
+    //Long tapping a placed piece takes it back to the tray
     private boolean onTileLongPressed(int r, int c) {
         if (won) return false;
         if (!board.pickUp(r, c)) return false;
@@ -345,7 +355,7 @@ public class GameBoard extends AppCompatActivity {
             showToast(getString(R.string.nothing_to_undo));
             return;
         }
-        // Undo is free, but rotations already made still count against the score.
+        //Undo is free, but rotations already made still count against the score.
         selectedTray = -1;
         buildTray();
         refreshBoard();
@@ -355,18 +365,21 @@ public class GameBoard extends AppCompatActivity {
 
     private void confirmRestart() {
         if (won) return;
-        new AlertDialog.Builder(this)
+        AlertDialog dialog = new AlertDialog.Builder(this)
                 .setTitle(R.string.restart_title)
                 .setMessage(R.string.restart_message)
                 .setNegativeButton(R.string.cancel, null)
-                .setPositiveButton(R.string.restart, (dialog, which) -> {
+                .setPositiveButton(R.string.restart, (d, which) -> {
                     data.clearLevelState(level.id);
                     startLevel(false);
                 })
-                .show();
+                .create();
+        dialog.create();
+        DialogStyler.styleDestructive(this, dialog);
+        dialog.show();
     }
 
-    /** Called after every change to the board. */
+    //check if the board is solved and update the board after each move
     private void afterMove() {
         int satisfiedNow = board.countSatisfiedEnds();
         boolean solved = board.isSolved();
@@ -388,14 +401,13 @@ public class GameBoard extends AppCompatActivity {
         txtReceivers.setText(getString(R.string.receivers_powered, board.countSatisfiedEnds(), totalReceivers));
     }
 
-    // ------------------------------------------------------------------
-    // Winning
-    // ------------------------------------------------------------------
-
+    //Win logic! :)
     private void onLevelWon() {
+        //No winning in map builder
         if(getIntent().getBooleanExtra("admin", false)){
             return;
         }
+
         won = true;
         stopTimer();
         btnUndo.setEnabled(false);
@@ -420,7 +432,7 @@ public class GameBoard extends AppCompatActivity {
 
         final int finalSeconds = seconds;
         final int finalRotations = rotations;
-        // Short pause so the player sees the finished board, then show results.
+        //small pause so the player can realize they won
         boardGrid.postDelayed(() -> {
             if (isFinishing() || isDestroyed()) return;
             Intent intent = new Intent(this, ResultsActivity.class);
@@ -430,16 +442,14 @@ public class GameBoard extends AppCompatActivity {
             intent.putExtra(ResultsActivity.EXTRA_SECONDS, finalSeconds);
             intent.putExtra(ResultsActivity.EXTRA_ROTATIONS, finalRotations);
             intent.putExtra(ResultsActivity.EXTRA_NEW_BEST, newBest);
+            intent.putExtra(ResultsActivity.EXTRA_BOARD_STATE, board.serialize());
             intent.putStringArrayListExtra(ResultsActivity.EXTRA_NEW_ACHIEVEMENTS, newlyUnlockedIds);
             startActivity(intent);
             finish();
         }, RESULTS_DELAY_MS);
     }
 
-    // ------------------------------------------------------------------
-    // Timer
-    // ------------------------------------------------------------------
-
+    //Score timer
     private void startTimer() {
         if (won || timerRunning) return;
         timerRunning = true;
@@ -471,10 +481,7 @@ public class GameBoard extends AppCompatActivity {
         }
     }
 
-    // ------------------------------------------------------------------
-    // Lifecycle
-    // ------------------------------------------------------------------
-
+    //lifecycle stuff :)
     @Override
     protected void onResume() {
         super.onResume();
@@ -488,7 +495,7 @@ public class GameBoard extends AppCompatActivity {
         super.onPause();
         stopTimer();
         if (board == null) return;
-        // Remember an unfinished level so it can be resumed later.
+        //remember unfinished levels for later
         if (!won && altered) {
             data.saveLevelState(level.id, board.serialize(), seconds, rotations);
         }

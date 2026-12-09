@@ -7,9 +7,7 @@ import android.widget.TextView;
 import androidx.appcompat.app.AlertDialog;
 import androidx.core.content.ContextCompat;
 
-/**
- * Styles AlertDialogs to match the dark navy TurnTile theme.
- */
+//Styles alert dialogues to fit the theme of the rest of the app
 public final class DialogStyler {
 
     private DialogStyler() {

@@ -11,12 +11,8 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-/**
- * Screen 3 - Level select.
- * A RecyclerView grid of every level. Level 1 is always open; each next level
- * opens once the one before it is completed. The chosen level id is sent to
- * GameActivity as an intent extra.
- */
+
+//The level select
 public class LevelSelectActivity extends AppCompatActivity {
 
     private GameData data;
@@ -35,6 +31,7 @@ public class LevelSelectActivity extends AppCompatActivity {
         btnBack.setOnClickListener(v -> finish());
         txtStarTotal = findViewById(R.id.txtStarTotal);
 
+        //set up the recylcerview woo yay
         RecyclerView recycler = findViewById(R.id.recyclerLevels);
         recycler.setLayoutManager(new LinearLayoutManager(this));
         adapter = new LevelAdapter(LevelRepository.getLevels(), data, (level, unlocked) -> {

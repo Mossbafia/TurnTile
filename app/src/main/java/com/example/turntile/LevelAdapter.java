@@ -14,11 +14,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * RecyclerView adapter for the level select grid.
- * Each card shows the level number (or a lock), its name, stars earned and
- * whether there's an unfinished attempt saved.
- */
+//Adapter for the level select recycler view
 public class LevelAdapter extends RecyclerView.Adapter<LevelAdapter.LevelViewHolder> {
 
     public interface OnLevelClickListener {
@@ -79,9 +75,10 @@ public class LevelAdapter extends RecyclerView.Adapter<LevelAdapter.LevelViewHol
 
         int fillRes;
         int strokeRes;
-        ArrayList<Integer> easylevels = new ArrayList<Integer>(List.of(1,2));
-        ArrayList<Integer> mediumlevels = new ArrayList<Integer>(List.of(3));
-        ArrayList<Integer> hardlevels = new ArrayList<Integer>(List.of(4));
+        //ew... (helps avoid a large if else chain)
+        ArrayList<Integer> easylevels = new ArrayList<Integer>(List.of(1,2,6,7,11,16,17,18,23,24,25,26));
+        ArrayList<Integer> mediumlevels = new ArrayList<Integer>(List.of(3,4,5,8,9,10,12,13,19,21,27));
+        ArrayList<Integer> hardlevels = new ArrayList<Integer>(List.of(14,15,20,22,28,29));
         if (!unlocked) {
             fillRes = R.color.badge_locked_fill;
             strokeRes = R.color.badge_locked_stroke;

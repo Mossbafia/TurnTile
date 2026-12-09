@@ -34,8 +34,6 @@ public class GameData {
         levels = context.getSharedPreferences(LEVELS_FILE, Context.MODE_PRIVATE);
     }
 
-    // ----- Profile -----
-
     public boolean hasPlayer() {
         return !getPlayerName().isEmpty();
     }
@@ -48,9 +46,7 @@ public class GameData {
         account.edit().putString(KEY_PLAYER_NAME, name).apply();
     }
 
-    /**
-     * Checks a display name. Returns null if it's fine, otherwise a message to show.
-     */
+    //Validator (duh)
     public static String validateName(String raw) {
         String name = raw == null ? "" : raw.trim();
         if (name.isEmpty()) {
@@ -62,32 +58,13 @@ public class GameData {
         if (name.length() > 16) {
             return "Your name can be at most 16 characters.";
         }
-        if (!name.matches("[A-Za-z0-9 _-]+")) {
+        if (!name.matches("[A-Za-z0-9 _-]+")) { //regex to check only basic characters used
             return "Use letters, numbers, spaces, - or _ only.";
         }
         return null;
     }
 
-    // ----- Settings -----
-
-    public boolean isSoundEnabled() {
-        return account.getBoolean(KEY_SOUND_ENABLED, true);
-    }
-
-    public void setSoundEnabled(boolean enabled) {
-        account.edit().putBoolean(KEY_SOUND_ENABLED, enabled).apply();
-    }
-
-    public boolean isShowHints() {
-        return account.getBoolean(KEY_SHOW_HINTS, true);
-    }
-
-    public void setShowHints(boolean show) {
-        account.edit().putBoolean(KEY_SHOW_HINTS, show).apply();
-    }
-
-    // ----- Overall stats -----
-
+    // statistic fetchers
     public int getTotalPlaySeconds() {
         return account.getInt(KEY_TOTAL_PLAY_SECONDS, 0);
     }
@@ -104,7 +81,7 @@ public class GameData {
         return counter;
     }
 
-    /** Adds play time and rotations from a session to the running totals. */
+    //adds time played and rotations to the total in the save
     public void addToTotals(int seconds, int rotations) {
         if (seconds == 0 && rotations == 0) return;
         account.edit()
@@ -113,6 +90,7 @@ public class GameData {
                 .apply();
     }
 
+    //level counter :)
     public int getLevelsCompleted() {
         int count = 0;
         for (Level level : LevelRepository.getLevels()) {
@@ -121,6 +99,7 @@ public class GameData {
         return count;
     }
 
+    //Star counter
     public int getCollectedStars(){
         int count = 0;
         for (Level level : LevelRepository.getLevels()){
@@ -129,6 +108,8 @@ public class GameData {
         return count;
     }
 
+    //returns either the furthest level the player has not played, or the last level if they have played all
+    //used for the continue button
     public Level getLastUnplayedLevel(){
         for (Level l : LevelRepository.getLevels()){
             String check = KEY_LEVEL + l.id;
@@ -139,33 +120,20 @@ public class GameData {
         return LevelRepository.getLevels().get(LevelRepository.getLevels().size()-1);
     }
 
-    /** Clears level results but keeps the name and settings. */
-    public void resetProgress() {
-        levels.edit().clear().apply();
-        account.edit()
-                .remove(KEY_TOTAL_PLAY_SECONDS)
-                .remove(KEY_TOTAL_ROTATIONS)
-                .apply();
-    }
 
-    // Delete Profile (All save data)
 
+    //full profile delete
     public void resetAll(){
         levels.edit().clear().apply();
         account.edit().clear().apply();
     }
 
-    // ----- Per level -----
-
+    //per level saving if complete
     public boolean isCompleted(int levelId) {
         return levels.getBoolean(KEY_COMPLETED + levelId, false);
     }
 
-    public int starCounter(int levelId){
-        return levels.getInt(KEY_STARS + levelId, 0);
-    }
-
-    /** Level 1 is always open; every other level opens when the one before it is completed. */
+    //level 1 always unlocked otherwise level only unlocked if one before is complete
     public boolean isUnlocked(int levelId) {
         return levelId <= 1 || isCompleted(levelId - 1);
     }
@@ -178,10 +146,8 @@ public class GameData {
         return levels.getInt(KEY_STARS + levelId, 0);
     }
 
-    /**
-     * Saves a finished level. Keeps the best score and best stars.
-     * Returns true if this is a new best score.
-     */
+    //Saves when a level is finished, noting the score (if its a new best) and the stars (if best)
+    //true if new best
     public boolean saveResult(int levelId, int score, int stars) {
         boolean newBest = !isCompleted(levelId) || score > getBestScore(levelId);
         SharedPreferences.Editor editor = levels.edit();
@@ -196,8 +162,7 @@ public class GameData {
         return newBest;
     }
 
-    // ----- Unfinished level ("Level State" in the proposal) -----
-
+    //unfinished level stuff (player progress)
     public boolean hasLevelState(int levelId) {
         return levels.contains(KEY_STATE + levelId);
     }

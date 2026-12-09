@@ -71,7 +71,7 @@
     <string name="all_levels_done">All levels done!</string>
     <string name="replay">Replay</string>
     <string name="share_score">Share score</string>
-    <string name="back_to_levels">Back to levels</string>
+    <string name="back_to_levels">Back to Main Menu</string>
     <string name="share_message">I solved TurnTile level %1$d (%2$s) with %3$d points and %4$d of 3 stars in %5$s!</string>
     <string name="share_chooser">Share your score</string>
 

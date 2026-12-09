@@ -87,20 +87,16 @@
                         <ImageView
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
-                            android:src="@drawable/tile_source"
+                            android:rotation="90"
+                            android:src="@drawable/tile_arm"
                             app:tint="@color/pipe_red" />
-                    </FrameLayout>
-
-                    <FrameLayout
-                        android:layout_width="@dimen/menu_tile_size"
-                        android:layout_height="@dimen/menu_tile_size"
-                        android:layout_margin="@dimen/menu_tile_margin"
-                        android:background="@drawable/board_preview_tile">
 
                         <ImageView
+                            android:id="@+id/imageView5"
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
-                            android:src="@drawable/tile_corner"
+                            android:rotation="90"
+                            android:src="@drawable/ic_source"
                             app:tint="@color/pipe_red" />
                     </FrameLayout>
 
@@ -114,7 +110,37 @@
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
                             android:rotation="270"
-                            android:src="@drawable/tile_corner"
+                            android:src="@drawable/ic_arm"
+                            app:tint="@color/pipe_red" />
+
+                        <ImageView
+                            android:id="@+id/imageView"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:rotation="180"
+                            android:src="@drawable/ic_arm"
+                            app:tint="@color/pipe_red" />
+                    </FrameLayout>
+
+                    <FrameLayout
+                        android:layout_width="@dimen/menu_tile_size"
+                        android:layout_height="@dimen/menu_tile_size"
+                        android:layout_margin="@dimen/menu_tile_margin"
+                        android:background="@drawable/board_preview_tile">
+
+                        <ImageView
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:rotation="270"
+                            android:src="@drawable/ic_arm"
+                            app:tint="@color/pipe_inactive" />
+
+                        <ImageView
+                            android:id="@+id/imageView"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:rotation="180"
+                            android:src="@drawable/ic_arm"
                             app:tint="@color/pipe_inactive" />
                     </FrameLayout>
                 </LinearLayout>
@@ -134,11 +160,21 @@
                         <ImageView
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
-                            android:src="@drawable/tile_source"
-                            app:tint="@color/pipe_yellow" />
+                            android:rotation="90"
+                            android:src="@drawable/ic_source"
+                            app:tint="@color/badge_easy_fill" />
+
+                        <ImageView
+                            android:id="@+id/imageView6"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:rotation="90"
+                            android:src="@drawable/tile_arm"
+                            app:tint="@color/badge_easy_fill" />
                     </FrameLayout>
 
                     <!-- Combiner Mixer Tile (3 tinted arms + center disc + merge icon) -->
+
                     <FrameLayout
                         android:layout_width="@dimen/menu_tile_size"
                         android:layout_height="@dimen/menu_tile_size"
@@ -146,36 +182,43 @@
                         android:background="@drawable/board_preview_tile">
 
                         <ImageView
+                            android:id="@+id/imageView9"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:rotation="90"
+                            android:src="@drawable/tile_arm"
+                            app:tint="@color/power_yellow" />
+
+                        <ImageView
+                            android:id="@+id/imageView8"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:rotation="270"
+                            android:src="@drawable/tile_arm"
+                            app:tint="@color/badge_easy_fill" />
+
+                        <ImageView
+                            android:id="@+id/imageView7"
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
                             android:src="@drawable/tile_arm"
                             app:tint="@color/pipe_red" />
 
                         <ImageView
+                            android:id="@+id/imageView10"
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
-                            android:rotation="270"
-                            android:src="@drawable/tile_arm"
-                            app:tint="@color/pipe_yellow" />
+                            android:rotation="90"
+                            android:src="@drawable/ic_symbol_disc"
+                            android:tint="@color/tile_surface_dark" />
 
                         <ImageView
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
                             android:rotation="90"
-                            android:src="@drawable/tile_arm"
-                            app:tint="@color/pipe_orange" />
-
-                        <ImageView
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:src="@drawable/tile_combiner_disc" />
+                            android:src="@drawable/ic_combiner" />
 
                         <!-- 2-into-1 Combiner Merge Arrow -->
-                        <ImageView
-                            android:layout_width="24dp"
-                            android:layout_height="24dp"
-                            android:layout_gravity="center"
-                            android:src="@drawable/ic_combiner_merge" />
                     </FrameLayout>
 
                     <FrameLayout
@@ -187,12 +230,23 @@
                         <ImageView
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
-                            android:src="@drawable/tile_corner"
-                            app:tint="@color/pipe_orange" />
+                            android:rotation="270"
+                            android:src="@drawable/ic_arm"
+                            app:tint="@color/power_yellow" />
+
+                        <ImageView
+                            android:id="@+id/imageView"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:rotation="180"
+                            android:src="@drawable/ic_arm"
+                            app:tint="@color/power_yellow" />
                     </FrameLayout>
+
                 </LinearLayout>
 
                 <!-- Row 2: Grey Corner | Grey Straight | Orange Receiver -->
+
                 <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -207,8 +261,16 @@
                         <ImageView
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
-                            android:rotation="180"
-                            android:src="@drawable/tile_corner"
+                            android:rotation="0"
+                            android:src="@drawable/ic_arm"
+                            app:tint="@color/pipe_inactive" />
+
+                        <ImageView
+                            android:id="@+id/imageView11"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:rotation="90"
+                            android:src="@drawable/ic_arm"
                             app:tint="@color/pipe_inactive" />
                     </FrameLayout>
 
@@ -235,13 +297,13 @@
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
                             android:src="@drawable/tile_receiver_stem"
-                            app:tint="@color/pipe_orange" />
+                            app:tint="@color/power_yellow" />
 
                         <ImageView
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
                             android:src="@drawable/tile_receiver_ring"
-                            app:tint="@color/pipe_orange" />
+                            app:tint="@color/power_yellow" />
                     </FrameLayout>
                 </LinearLayout>
             </LinearLayout>
